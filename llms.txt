@@ -17,8 +17,8 @@
 
 - صفحة الموقع: https://mohammedkandil80-ui.github.io/sharia-law/
 - ملف التطبيق (APK): https://github.com/mohammedkandil80-ui/sharia-law/releases/latest/download/sharia-law.apk
-- الإصدار الحالي: 1.2.0 (versionCode 3) — الحجم حوالي 33 ميجا — أندرويد 6.0 أو أحدث.
-  Current version: 1.2.0 (versionCode 3) — about 33 MB — Android 6.0 or newer.
+- الإصدار الحالي: 1.2.1 (versionCode 4) — الحجم حوالي 33 ميجا — أندرويد 6.0 أو أحدث.
+  Current version: 1.2.1 (versionCode 4) — about 33 MB — Android 6.0 or newer.
 - اسم الحزمة: com.shariaandlaw.sharia_law
 - سياسة الخصوصية | Privacy policy: https://mohammedkandil80-ui.github.io/sharia-law/privacy.html
 
