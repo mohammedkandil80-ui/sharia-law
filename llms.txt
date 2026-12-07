@@ -1,26 +1,34 @@
-# الشريعة والقانون — Sharia & Law
+# MK Apps — شريعة وقانون
 
-> تطبيق أندرويد مجاني لطلاب الشريعة والقانون في مصر.
-> A free Android study app for sharia and law students in Egypt.
+> MK Apps: متجر تطبيقات تعليمية عربية، تُراجَع تطبيقاته قبل النشر. أول تطبيقاته «شريعة وقانون»، تطبيق أندرويد مجاني لطلاب الشريعة والقانون في مصر.
+> MK Apps is an Arabic educational app store where every app is reviewed before publishing. Its first app is «شريعة وقانون» (Sharia & Law), a free Android study app for sharia and law students in Egypt.
 
-## ما هو التطبيق | What it is
+## الهوية | Identity
 
-- الاسم: «الشريعة والقانون». Name: «الشريعة والقانون» (Sharia & Law).
+- الاسم: MK Apps — متجر تطبيقات تعليمية عربية.
+- التطبيق الأول: «شريعة وقانون» (Sharia & Law).
+- إعداد: محمد قنديل. Author: Mohammed Kandil.
+- الموقع: https://mohammedkandil80-ui.github.io/sharia-law/
+- المتجر: https://mohammedkandil80-ui.github.io/sharia-law/store.html
+- من نحن: https://mohammedkandil80-ui.github.io/sharia-law/about.html
+- أسئلة شائعة: https://mohammedkandil80-ui.github.io/sharia-law/faq.html
+- سياسة الخصوصية: https://mohammedkandil80-ui.github.io/sharia-law/privacy.html
+
+## شريعة وقانون | The app
+
 - تطبيق مجاني بالكامل: بدون إعلانات، وبدون اشتراك، وبدون نسخة مدفوعة.
   Completely free: no ads, no subscription, no paid tier.
 - لطلاب الشريعة والقانون: مواد دراسية منظمة حسب الفرقة والترم، وقسم «التأهيل» فيه حالات قانونية من القانون المصري وأحكام محكمة النقض، وأسئلة فقهية من كتب الفقهاء، ومساعد ذكي، وامتحانات وملخصات، وألعاب تعليمية.
-  For sharia and law students: organised study material by year and term, a practice section with legal cases from Egyptian law and Court of Cassation rulings, fiqh questions from the classical books, an AI assistant, exams and summaries, and educational games.
+- الفقه بالمذاهب: شافعي، مالكي، حنفي، وأصول الفقه بمساريه.
 - التطبيق وسيلة مساعدة على المذاكرة، وليس بديلاً عن المحاضرات أو الكتب، ولا يُعد استشارة قانونية أو فتوى.
   The app is a study aid. It does not replace lectures or textbooks, and it is not legal advice or a fatwa.
 
 ## التحميل | Download
 
-- صفحة الموقع: https://mohammedkandil80-ui.github.io/sharia-law/
+- صفحة التطبيق: https://mohammedkandil80-ui.github.io/sharia-law/
 - ملف التطبيق (APK): https://github.com/mohammedkandil80-ui/sharia-law/releases/latest/download/sharia-law.apk
 - الإصدار الحالي: 1.2.1 (versionCode 4) — الحجم حوالي 33 ميجا — أندرويد 6.0 أو أحدث.
-  Current version: 1.2.1 (versionCode 4) — about 33 MB — Android 6.0 or newer.
 - اسم الحزمة: com.shariaandlaw.sharia_law
-- سياسة الخصوصية | Privacy policy: https://mohammedkandil80-ui.github.io/sharia-law/privacy.html
 
 ## ملاحظات | Notes
 
@@ -28,12 +36,5 @@
   The app is not distributed on Google Play; the APK is downloaded directly from this site.
 - لا يوجد في التطبيق أي إعلانات ولا أدوات تتبع إعلاني، ولا تُستخدم بيانات المستخدم لأغراض إعلانية.
   The app has no ads and no advertising trackers, and user data is not used for advertising.
-- إعداد: محمد قنديل. Author: Mohammed Kandil.
-
-## متجر MK Apps | MK Apps store
-
-- المتجر: https://mohammedkandil80-ui.github.io/sharia-law/store.html
-- متجر تطبيقات تعليمية عربية تُراجَع قبل النشر، وتطبيق «شريعة وقانون» أول تطبيقاته.
-  A store for Arabic educational apps, each reviewed before publishing; «شريعة وقانون» is its first app.
-- مطوّرو التطبيقات التعليمية يقدّمون تطبيقاتهم للمراجعة من صفحة المتجر. لا يوجد نشر تلقائي: كل تطبيق يُراجع ويُقبل أو يُرفض.
-  Educational app developers submit through the store page. Nothing self-publishes: every app is reviewed and accepted or declined.
+- المتجر مفتوح لمطوّري التطبيقات التعليمية العربية لتقديم تطبيقاتهم للمراجعة، والنشر بعد المراجعة فقط.
+  The store accepts submissions from Arabic educational app developers; publishing happens only after review.
