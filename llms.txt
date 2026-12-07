@@ -29,3 +29,11 @@
 - لا يوجد في التطبيق أي إعلانات ولا أدوات تتبع إعلاني، ولا تُستخدم بيانات المستخدم لأغراض إعلانية.
   The app has no ads and no advertising trackers, and user data is not used for advertising.
 - إعداد: محمد قنديل. Author: Mohammed Kandil.
+
+## متجر MK Apps | MK Apps store
+
+- المتجر: https://mohammedkandil80-ui.github.io/sharia-law/store.html
+- متجر تطبيقات تعليمية عربية تُراجَع قبل النشر، وتطبيق «شريعة وقانون» أول تطبيقاته.
+  A store for Arabic educational apps, each reviewed before publishing; «شريعة وقانون» is its first app.
+- مطوّرو التطبيقات التعليمية يقدّمون تطبيقاتهم للمراجعة من صفحة المتجر. لا يوجد نشر تلقائي: كل تطبيق يُراجع ويُقبل أو يُرفض.
+  Educational app developers submit through the store page. Nothing self-publishes: every app is reviewed and accepted or declined.

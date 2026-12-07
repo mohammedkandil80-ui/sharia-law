@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="MK Apps">
+  <rect width="96" height="96" rx="24" fill="#17181A"/>
+  <text x="48" y="59" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif"
+        font-size="36" font-weight="800" letter-spacing="0.5" fill="#C9A227">MK</text>
+  <rect x="30" y="66" width="36" height="4" rx="2" fill="#C9A227" opacity="0.85"/>
+</svg>

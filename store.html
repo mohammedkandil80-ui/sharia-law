@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MK Apps — متجر التطبيقات التعليمية العربية</title>
+<meta name="description" content="متجر MK Apps: تطبيقات تعليمية عربية مراجَعة قبل النشر. تطبيق شريعة وقانون أول تطبيقاتنا، وباب مفتوح لمطوّري التطبيقات التعليمية لتقديم تطبيقاتهم للمراجعة.">
+<meta name="theme-color" content="#17181A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MK Apps — متجر التطبيقات التعليمية العربية">
+<meta property="og:description" content="تطبيقات تعليمية عربية نراجعها قبل ما تنزل عندك. شريعة وقانون أول تطبيقاتنا، وقدّم تطبيقك للمراجعة.">
+<meta property="og:image" content="https://mohammedkandil80-ui.github.io/sharia-law/assets/cover-mk-apps.png">
+<meta property="og:url" content="https://mohammedkandil80-ui.github.io/sharia-law/store.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mk-apps.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<style>
+  :root{
+    --gold:#C9A227; --gold-dark:#A8861B; --ink:#17181A; --ink-soft:#4A4B4F;
+    --paper:#FBFAF7; --line:#E8E4D9; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",Arial,sans-serif;
+    line-height:1.75; font-size:17px; -webkit-text-size-adjust:100%;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
+  header.site{
+    position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(1.2) blur(8px); border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .bar .mark{width:36px;height:36px;border-radius:10px;flex:0 0 auto}
+  .bar .name{font-weight:800;font-size:18px;letter-spacing:-.2px}
+  .bar nav{margin-inline-start:auto;display:flex;gap:14px;font-size:14px;color:var(--ink-soft)}
+  .bar nav a{text-decoration:none;white-space:nowrap}
+  .bar nav a:hover{color:var(--ink)}
+  .cover{
+    position:relative;margin:18px 0 0;border-radius:20px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:0 14px 34px rgba(23,24,26,.14);
+  }
+  .cover img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+  .cover .ov{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:18px 20px;background:linear-gradient(to top,rgba(23,24,26,.86) 0%,rgba(23,24,26,.35) 45%,rgba(23,24,26,0) 75%);
+  }
+  .cover .ov b{color:#fff;font-size:clamp(19px,5.4vw,26px);letter-spacing:-.3px}
+  .cover .ov span{color:#E7C765;font-size:14px;font-weight:600}
+  .hero{padding:26px 0 4px;text-align:center}
+  h1{font-size:clamp(27px,7.6vw,42px);line-height:1.25;margin:0 0 10px;letter-spacing:-.5px}
+  .tag{font-size:clamp(16px,4.3vw,19px);color:var(--ink-soft);margin:0 auto 22px;max-width:36ch}
+  .cta{display:flex;flex-direction:column;gap:12px;align-items:stretch;max-width:420px;margin:0 auto}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 22px;border-radius:14px;font-weight:700;font-size:18px;
+    text-decoration:none;border:1px solid transparent;transition:transform .06s ease, background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:var(--gold);color:#201a02;box-shadow:0 8px 20px rgba(201,162,39,.28)}
+  .btn-gold:hover{background:var(--gold-dark)}
+  .btn-ghost{background:var(--white);border-color:var(--line);color:var(--ink);font-weight:600;font-size:16px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:20px 0 0;font-size:14px;color:var(--ink-soft)}
+  .meta span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+  section{padding:36px 0}
+  h2{font-size:clamp(21px,5.3vw,26px);margin:0 0 6px;letter-spacing:-.3px}
+  .sub{color:var(--ink-soft);margin:0 0 22px;font-size:16px}
+  .app{
+    background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px;
+    box-shadow:0 10px 26px rgba(23,24,26,.06);
+  }
+  .app .top{display:flex;gap:14px;align-items:flex-start}
+  .app .ico{width:64px;height:64px;border-radius:16px;flex:0 0 auto;box-shadow:0 6px 16px rgba(23,24,26,.12)}
+  .app h3{margin:2px 0 4px;font-size:20px;letter-spacing:-.3px}
+  .app .by{font-size:13.5px;color:var(--ink-soft);margin:0}
+  .badge{
+    display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;
+    background:#FFF3D2;color:#7A5B00;font-size:12.5px;font-weight:700;
+  }
+  .app p.desc{color:var(--ink-soft);font-size:15.5px;margin:12px 0 0;line-height:1.75}
+  .app .facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:13.5px;color:var(--ink-soft)}
+  .app .acts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .app .acts .btn{font-size:17px}
+  .soon{
+    margin-top:12px;border:1px dashed var(--line);border-radius:16px;padding:16px 18px;
+    color:var(--ink-soft);font-size:15px;background:rgba(255,255,255,.55);
+  }
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--ink-soft);font-size:15.5px;line-height:1.7}
+  .steps{list-style:none;padding:0;margin:0;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding-inline-start:44px;margin-bottom:14px;color:var(--ink-soft);font-size:15.5px}
+  .steps li::before{
+    content:counter(s);position:absolute;inset-inline-start:0;top:2px;
+    width:28px;height:28px;border-radius:50%;background:#F1ECDC;color:var(--gold-dark);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+  }
+  .note{background:#FFF8E6;border:1px solid #F0E2B6;border-radius:14px;padding:14px 16px;font-size:14.5px;color:#5A4A12;margin-top:18px}
+  .submit{background:var(--ink);color:#fff;border-radius:20px;padding:26px 20px;text-align:center}
+  .submit h2{color:#fff;margin-bottom:8px}
+  .submit p{color:#C9C7C0;margin:0 0 18px;font-size:15.5px}
+  .submit .btn-gold{max-width:420px;margin:0 auto}
+  .submit .fine{margin:14px 0 0;font-size:13px;color:#9C9992}
+  .template{
+    margin-top:16px;background:#1F2023;border:1px solid #303136;border-radius:14px;
+    padding:14px 16px;text-align:start;color:#D8D5CE;font-size:14px;line-height:1.9;white-space:pre-line;
+  }
+  .template b{color:#E7C765;font-weight:700}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-soft);font-size:14px}
+  footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+  footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+  @media(min-width:640px){
+    .grid{grid-template-columns:1fr 1fr}
+    .cta{flex-direction:row}
+    .cta .btn{flex:1}
+    .app .acts{flex-direction:row}
+    .app .acts .btn{flex:1}
+    section{padding:50px 0}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite",
+"name":"MK Apps","alternateName":"متجر MK Apps",
+"url":"https://mohammedkandil80-ui.github.io/sharia-law/store.html",
+"inLanguage":"ar",
+"description":"متجر تطبيقات تعليمية عربية تُراجَع قبل النشر.",
+"publisher":{"@type":"Organization","name":"MK Apps"}}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <img class="mark" src="assets/mk-apps.svg" alt="">
+    <span class="name">MK Apps</span>
+    <nav>
+      <a href="#apps">التطبيقات</a>
+      <a href="#submit">قدّم تطبيقك</a>
+      <a href="index.html">شريعة وقانون</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="cover">
+      <img src="assets/cover-mk-apps.png" alt="غطاء متجر MK Apps">
+      <div class="ov"><b>متجر MK Apps</b><span>تطبيقات تعليمية نراجعها قبل النشر</span></div>
+    </div>
+  </div>
+
+  <div class="wrap hero">
+    <h1>متجر MK Apps</h1>
+    <p class="tag">تطبيقات تعليمية عربية، بنراجعها بنفسنا قبل ما تنزل عندك. بنبدأ بتطبيقنا، والباب مفتوح لأي مطوّر عنده تطبيق تعليمي جدير بالنشر.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="https://github.com/mohammedkandil80-ui/sharia-law/releases/latest/download/sharia-law.apk" rel="noopener">
+        حمّل شريعة وقانون
+      </a>
+      <a class="btn btn-ghost" href="#submit">عندي تطبيق أقدّمه</a>
+    </div>
+    <div class="meta">
+      <span><i class="dot"></i>مراجعة قبل النشر</span>
+      <span><i class="dot"></i>محتوى تعليمي</span>
+      <span><i class="dot"></i>بدون نشر تلقائي</span>
+    </div>
+  </div>
+
+  <section id="apps">
+    <div class="wrap">
+      <h2>تطبيقاتنا</h2>
+      <p class="sub">التطبيقات اللي بنطوّرها وبننشرها بنفسنا.</p>
+
+      <article class="app">
+        <span class="badge">أول تطبيق في المتجر</span>
+        <div class="top">
+          <img class="ico" src="assets/icon.png" alt="شعار تطبيق شريعة وقانون">
+          <div>
+            <h3>شريعة وقانون</h3>
+            <p class="by">من MK Apps — إعداد محمد قنديل</p>
+          </div>
+        </div>
+        <p class="desc">تطبيق مجاني لطلاب الشريعة والقانون: مواد دراسية منظمة، تدريب على الحالات القانونية من القانون المصري وأحكام محكمة النقض، أسئلة فقهية، ومساعد ذكي.</p>
+        <div class="facts">
+          <span>مجاني بالكامل</span>
+          <span>بدون إعلانات</span>
+          <span>بدون اشتراك</span>
+          <span>الإصدار 1.2.1</span>
+          <span>33 ميجا</span>
+          <span>أندرويد 6.0 أو أحدث</span>
+        </div>
+        <div class="acts">
+          <a class="btn btn-gold" href="https://github.com/mohammedkandil80-ui/sharia-law/releases/latest/download/sharia-law.apk" rel="noopener">
+            تحميل شريعة وقانون (APK)
+          </a>
+          <a class="btn btn-ghost" href="index.html">تفاصيل التطبيق</a>
+        </div>
+      </article>
+
+      <div class="soon">
+        مكان التطبيقات الجاية. أول ما تطبيق يعدّي المراجعة، هننشره هنا بنفس الشكل.
+      </div>
+    </div>
+  </section>
+
+  <section id="submit">
+    <div class="wrap">
+      <h2>قدّم تطبيقك للمراجعة</h2>
+      <p class="sub">MK Apps متجر صغير لتطبيقات تعليمية عربية. لو عندك تطبيق بيخدم طالب أو مدرّس، ابعتلنا ونشوفه.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>إيه اللي بنقبله</h3>
+          <p>تطبيقات تعليمية بالعربي: مذاكرة ومراجع، أدوات للطلاب والمدرسين، تدريب على أسئلة وامتحانات، أو محتوى علمي منظم.</p>
+        </div>
+        <div class="card">
+          <h3>شروط أساسية</h3>
+          <p>التطبيق شغال ومجرَّب على أندرويد، والمحتوى بتاعك أو معاك حق نشره، ومفيش فيه محتوى مخالف أو إعلانات مضلّلة.</p>
+        </div>
+      </div>
+
+      <ol class="steps" style="margin-top:22px">
+        <li>تبعتلنا بيانات التطبيق على واتساب بالقالب اللي تحت.</li>
+        <li>إحنا نجرّب التطبيق ونراجع المحتوى والحقوق.</li>
+        <li>نرد عليك بالقرار: قبول، أو تعديلات مطلوبة، أو اعتذار.</li>
+        <li>لو اتقبل، بننشره في المتجر باسمك وبوصفك، وبنحطّ رابط التحميل.</li>
+      </ol>
+
+      <div class="note">
+        <b>مفيش نشر تلقائي.</b> كل تطبيق بيعدّي على مراجعة مننا قبل ما يظهر في المتجر، وده اللي بيخلّي اللي ينزل من هنا محتوى نعرف مصدره. إحنا بنراجع، وبنقبل أو نرفض، ومن غير التزام بنشر أي تطبيق.
+      </div>
+
+      <div class="submit" style="margin-top:22px">
+        <h2>ابعت طلبك</h2>
+        <p>اضغط الزر، هيفتح واتساب برسالة جاهزة، املأها وابعت.</p>
+        <a class="btn btn-gold" href="https://wa.me/201060410437?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%82%D8%AF%D9%85%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%84%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20MK%20Apps%0A%0A%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%3A%0A%D8%A7%D9%84%D9%85%D8%B7%D9%88%D9%91%D8%B1%20%D8%A3%D9%88%20%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D9%82%3A%0A%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%3A%0A%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%85%D9%8A%D9%84%20%28APK%20%D8%A3%D9%88%20Play%29%3A%0A%D9%86%D8%A8%D8%B0%D8%A9%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%3A%0A%D9%88%D8%B3%D9%8A%D9%84%D8%A9%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%3A" rel="noopener">
+          إرسال طلب على واتساب
+        </a>
+        <div class="template"><b>البيانات المطلوبة:</b>
+اسم التطبيق:
+المطوّر أو الفريق:
+نوع التطبيق التعليمي:
+رابط التحميل (APK أو Play):
+نبذة قصيرة:
+وسيلة تواصل:</div>
+        <p class="fine">هنتواصل معاك على نفس الرقم اللي بتبعت منه.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>MK Apps — تطبيقات تعليمية من شركة MK</span>
+    <span><a href="index.html">شريعة وقانون</a> · <a href="privacy.html">سياسة الخصوصية</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
