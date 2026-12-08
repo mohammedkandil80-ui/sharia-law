@@ -6,7 +6,13 @@ const CFG = window.MK_FIREBASE_CONFIG || null;
 const SDK = new URL('./fb', import.meta.url).href;
 
 // تطبيق المتجر نفسه (MK Apps)، مش شريعة وقانون
-const APK_URL = 'https://github.com/mohammedkandil80-ui/sharia-law/releases/download/v1.0-store/mk-apps-store-v1.0.apk';
+// جوجل بترفض تسجيل الدخول جوه WebView (disallowed_useragent)،
+// فجوه تطبيق المتجر بنفتح صفحة المتجر في المتصفح بدل ما نحاول ندخل جوه التطبيق.
+const IS_WEBVIEW = /Android/.test(navigator.userAgent) && /;\s*wv\)/.test(navigator.userAgent);
+const STORE_URL = 'https://mohammedkandil80-ui.github.io/sharia-law/store.html';
+const OPEN_IN_BROWSER = 'mkapps://open-external?url=' + encodeURIComponent(STORE_URL);
+
+const APK_URL = 'https://github.com/mohammedkandil80-ui/sharia-law/releases/download/v1.1-store/mk-apps-store-v1.1.apk';
 const DEV_HREF = '#submit';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
@@ -45,6 +51,16 @@ async function boot() {
   function closePop() { pop.hidden = true; }
 
   function render(user) {
+    if (!user && IS_WEBVIEW) {
+      pop.innerHTML =
+        '<p style="margin:0 0 10px;font-size:12.5px;color:#374151;line-height:1.9">' +
+          'تسجيل الدخول بجوجل مش بيشتغل جوه التطبيق — جوجل بتمنعه. افتح المتجر في المتصفح وسجّل من هناك.' +
+        '</p>' +
+        '<a href="' + OPEN_IN_BROWSER + '" style="display:block;padding:9px 10px;border-radius:10px;' +
+          'font-size:13px;color:#111827;text-decoration:none;background:#f6f2e6;text-align:center">افتح المتجر في المتصفح</a>';
+      return;
+    }
+
     if (!user) {
       pop.innerHTML =
         '<p style="margin:0 0 10px;font-size:13px;color:#374151;line-height:1.8">سجّل دخولك بحساب التطبيق عشان تلاقي بياناتك هنا.</p>' +
@@ -80,6 +96,7 @@ async function boot() {
 
   btn.onclick = async (ev) => {
     ev.stopPropagation();
+    if (IS_WEBVIEW) { render(auth.currentUser); pop.hidden = !pop.hidden; return; }
     if (!auth.currentUser) {
       try {
         const provider = new authMod.GoogleAuthProvider();
