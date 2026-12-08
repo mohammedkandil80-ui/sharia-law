@@ -2,7 +2,8 @@
    البيانات: app_reviews/{appId}/items/{uid}  — مستند واحد لكل مستخدم لكل تطبيق */
 const CFG = window.MK_FIREBASE_CONFIG || null;
 const APP_ID = 'sharia-law';
-const SDK = 'https://www.gstatic.com/firebasejs/10.12.2';
+// Firebase SDK مستضاف معانا (مفيش اعتماد على CDN خارجي)
+const SDK = new URL('./fb', import.meta.url).href;
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
