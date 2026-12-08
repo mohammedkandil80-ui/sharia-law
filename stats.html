@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عدد التنزيلات — شريعة وقانون و MK Apps</title>
+<meta name="description" content="عدد تنزيلات تطبيق شريعة وقانون وتطبيق متجر MK Apps، محسوبة مباشرة من إصدارات جيت هاب.">
+<meta name="theme-color" content="#0E4535">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<style>
+  :root{
+    --green-1:#0E4535; --green-2:#061E17;
+    --gold:#C9A227; --text:#F3F7F4; --muted:#A9C2B6;
+    --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:linear-gradient(165deg,var(--green-1) 0%, var(--green-2) 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+    line-height:1.8; font-size:16px; -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 18px}
+  header{padding:16px 0 4px}
+  header .row{display:flex;align-items:center;gap:10px}
+  header .mark{width:34px;height:34px;border-radius:10px;flex:0 0 auto}
+  header .name{font-weight:700;font-size:16px}
+  header nav{margin-inline-start:auto;font-size:13.5px;color:var(--muted)}
+  header nav a{text-decoration:none;border-bottom:1px solid transparent}
+  header nav a:hover{color:var(--text)}
+  main{padding:18px 0 40px}
+  h1{font-size:clamp(23px,6.4vw,32px);margin:6px 0 6px;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 22px}
+  .cards{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:18px 18px 16px;backdrop-filter:blur(6px);
+  }
+  .card .label{font-size:14px;color:var(--muted);margin:0 0 6px}
+  .card .num{font-size:clamp(38px,12vw,52px);font-weight:800;line-height:1.1;letter-spacing:-1px;color:#fff}
+  .card .num span{font-size:15px;font-weight:600;color:var(--muted);margin-inline-start:6px;letter-spacing:0}
+  .card .hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+  .note{font-size:13px;color:var(--muted);margin:16px 0 0}
+  h2{font-size:17px;margin:30px 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 8px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{color:var(--muted);font-weight:600;font-size:12.5px}
+  td.n{font-weight:700;white-space:nowrap}
+  .tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#E8F1EC}
+  .who{font-size:12.5px;color:var(--muted)}
+  .msg{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:14px}
+  .msg.err{background:rgba(255,120,120,.12);border:1px solid rgba(255,120,120,.35);color:#FFD9D9}
+  .msg.load{color:var(--muted)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:14px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.08);color:var(--text);font-size:14px;font-weight:600;
+    text-decoration:none;cursor:pointer
+  }
+  .btn:hover{background:rgba(255,255,255,.14)}
+  footer{margin-top:34px;padding:18px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .row{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+  .upd{font-size:12px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <img class="mark" src="assets/mk-apps.svg" alt="">
+    <span class="name">MK Apps</span>
+    <nav><a href="store.html">المتجر</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>عدد التنزيلات</h1>
+  <p class="sub">أرقام حقيقية من صفحة إصدارات جيت هاب — بتتحدّث مع كل فتح للصفحة.</p>
+
+  <div class="cards">
+    <div class="card">
+      <p class="label">تنزيلات تطبيق شريعة وقانون</p>
+      <div class="num" id="app-total">—<span>تنزيل</span></div>
+      <p class="hint" id="app-hint">&nbsp;</p>
+    </div>
+    <div class="card">
+      <p class="label">تنزيلات تطبيق المتجر</p>
+      <div class="num" id="store-total">—<span>تنزيل</span></div>
+      <p class="hint" id="store-hint">&nbsp;</p>
+    </div>
+  </div>
+
+  <p class="note">الأرقام دي من جيت هاب، وفيها تنزيلاتنا وتنزيلات التجربة — مش كلها طلبة.</p>
+
+  <div id="state" class="msg load">بنقرأ الأرقام من جيت هاب…</div>
+
+  <h2>التنزيلات لكل نسخة</h2>
+  <div id="table-host"></div>
+
+  <button class="btn" id="refresh" type="button">حدّث الأرقام</button>
+  <div class="upd" id="updated"></div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>شريعة وقانون</span>
+    <span><a href="store.html">متجر MK Apps</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API = 'https://api.github.com/repos/mohammedkandil80-ui/sharia-law/releases?per_page=100';
+  var APP_PREFIX = 'sharia-law-';
+  var STORE_PREFIX = 'mk-apps-store-';
+
+  var state = document.getElementById('state');
+  var host = document.getElementById('table-host');
+  var updated = document.getElementById('updated');
+
+  function fmt(n) {
+    try { return Number(n).toLocaleString('ar-EG'); } catch (e) { return String(n); }
+  }
+  function setMsg(kind, text) {
+    state.className = 'msg ' + kind;
+    state.textContent = text;
+    state.hidden = false;
+  }
+  function hideMsg() { state.hidden = true; }
+
+  function classify(name) {
+    if (!/\.apk$/i.test(name)) return null;           // .aab مش تنزيل مستخدم
+    if (name.indexOf(APP_PREFIX) === 0) return 'app';
+    if (name.indexOf(STORE_PREFIX) === 0) return 'store';
+    return null;
+  }
+
+  function render(data) {
+    var appTotal = 0, storeTotal = 0, rows = [];
+
+    data.forEach(function (rel) {
+      var app = 0, store = 0, files = 0;
+      (rel.assets || []).forEach(function (a) {
+        var kind = classify(a.name || '');
+        if (!kind) return;
+        var dl = Number(a.download_count || 0);
+        if (kind === 'app') app += dl; else store += dl;
+        files++;
+      });
+      appTotal += app; storeTotal += store;
+      if (files) {
+        rows.push({
+          tag: rel.tag_name || '(بدون اسم)',
+          date: (rel.published_at || '').slice(0, 10),
+          app: app, store: store, files: files,
+          url: rel.html_url || ''
+        });
+      }
+    });
+
+    document.getElementById('app-total').innerHTML = fmt(appTotal) + '<span>تنزيل</span>';
+    document.getElementById('store-total').innerHTML = fmt(storeTotal) + '<span>تنزيل</span>';
+
+    var appFiles = 0, storeFiles = 0;
+    data.forEach(function (rel) {
+      (rel.assets || []).forEach(function (a) {
+        var k = classify(a.name || '');
+        if (k === 'app') appFiles++; else if (k === 'store') storeFiles++;
+      });
+    });
+    document.getElementById('app-hint').textContent = appFiles + ' ملف APK على ' + rows.length + ' نسخة';
+    document.getElementById('store-hint').textContent = storeFiles + ' ملف APK للمتجر';
+
+    if (!rows.length) {
+      host.innerHTML = '';
+      setMsg('err', 'مفيش ملفات APK متاحة على جيت هاب دلوقتي.');
+      return;
+    }
+
+    rows.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+    var html = '<table><thead><tr><th>النسخة</th><th>التاريخ</th>' +
+               '<th>شريعة وقانون</th><th>المتجر</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      html += '<tr>' +
+        '<td><span class="tag">' + r.tag + '</span></td>' +
+        '<td class="who">' + (r.date || '—') + '</td>' +
+        '<td class="n">' + (r.app ? fmt(r.app) : '—') + '</td>' +
+        '<td class="n">' + (r.store ? fmt(r.store) : '—') + '</td>' +
+      '</tr>';
+    });
+    html += '</tbody></table>';
+    host.innerHTML = html;
+    hideMsg();
+  }
+
+  function load() {
+    setMsg('load', 'بنقرأ الأرقام من جيت هاب…');
+    var started = Date.now();
+    fetch(API, { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function (res) {
+        if (res.status === 403 || res.status === 429) {
+          throw new Error('rate');
+        }
+        if (!res.ok) throw new Error('http:' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error('shape');
+        render(data);
+        var d = new Date();
+        updated.textContent = 'آخر تحديث: ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) +
+          ' · ' + Math.max(1, Math.round((Date.now() - started) / 1000)) + ' ثانية';
+      })
+      .catch(function (err) {
+        var code = String(err && err.message || '');
+        if (code === 'rate') {
+          setMsg('err', 'جيت هاب حدّد عدد الطلبات المسموحة من نفس الشبكة. استنى شوية وجرّب تاني.');
+        } else if (code.indexOf('http:') === 0) {
+          setMsg('err', 'جيت هاب رجّع خطأ (' + code.replace('http:', '') + '). جرّب تحديث الصفحة بعد شوية.');
+        } else {
+          setMsg('err', 'مش قادرين نجيب الأرقام دلوقتي — اتأكد من الإنترنت وجرّب تاني.');
+        }
+        document.getElementById('app-total').innerHTML = '—<span>تنزيل</span>';
+        document.getElementById('store-total').innerHTML = '—<span>تنزيل</span>';
+        host.innerHTML = '';
+      });
+  }
+
+  document.getElementById('refresh').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
