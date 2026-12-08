@@ -5,7 +5,8 @@
 const CFG = window.MK_FIREBASE_CONFIG || null;
 const SDK = new URL('./fb', import.meta.url).href;
 
-const APK_URL = 'https://github.com/mohammedkandil80-ui/sharia-law/releases/download/v7.7-store/sharia-law-v7.7-store.apk';
+// تطبيق المتجر نفسه (MK Apps)، مش شريعة وقانون
+const APK_URL = 'https://github.com/mohammedkandil80-ui/sharia-law/releases/download/v1.0-store/mk-apps-store-v1.0.apk';
 const DEV_HREF = '#submit';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
