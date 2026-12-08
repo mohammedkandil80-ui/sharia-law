@@ -7,7 +7,8 @@
    مفيش أي تخزين جديد ومفيش نسخة تانية من البيانات. */
 
 const CFG = window.MK_FIREBASE_CONFIG || null;
-const SDK = 'https://www.gstatic.com/firebasejs/10.12.2';
+// Firebase SDK مستضاف معانا (مفيش اعتماد على CDN خارجي)
+const SDK = new URL('./fb', import.meta.url).href;
 
 const APP = {
   label: '1.2.2 · v7.7',
