@@ -94,6 +94,15 @@ async function boot() {
       : 'لسه مفيش تقييمات — كن أول واحد يقيّم.';
   }
 
+
+  // الاسم اللي بيظهر للناس: اسم العرض من حساب جوجل بس.
+  // ممنوع أي إيميل أو أي نص فيه @ يتخزن أو يظهر.
+  function publicName(user, fallback) {
+    const n = ((user && user.displayName) || '').trim();
+    if (n && n.indexOf('@') === -1) return n.slice(0, 60);
+    return fallback || 'مستخدم';
+  }
+
   function renderForm() {
     const el = $('rv-auth');
     if (!me) {
@@ -121,7 +130,7 @@ async function boot() {
     el.innerHTML =
       '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
         '<span style="font-size:13px;color:#374151">تقييمك:</span>' + starBtns +
-        '<span style="font-size:12px;color:#6b7280" id="rv-who">' + esc(me.email || me.displayName || 'حسابك') + '</span>' +
+        '<span style="font-size:12px;color:#6b7280" id="rv-who">' + esc(publicName(me, 'حسابك')) + '</span>' +
         '<button class="btn btn-ghost" id="rv-out" type="button" style="padding:4px 10px;font-size:12px">خروج</button>' +
       '</div>' +
       '<textarea id="rv-text" maxlength="600" rows="3" placeholder="اكتب تعليقك — مطلوب" ' +
@@ -154,7 +163,7 @@ async function boot() {
         await mod.db.setDoc(mod.db.doc(colRef, me.uid), {
           rating: rating,
           text: text,
-          name: (me.displayName || (me.email || '').split('@')[0] || 'طالب').slice(0, 60),
+          name: publicName(me, 'مستخدم'),
           ts: mod.db.serverTimestamp(),
         });
         picked = 0;
@@ -193,7 +202,9 @@ async function boot() {
       reviews = [];
       snap.forEach((d) => {
         const v = d.data();
-        reviews.push({ uid: d.id, rating: v.rating || 0, text: v.text || '', name: v.name || '', ts: v.ts });
+        const nm = (v.name || '').trim();
+        reviews.push({ uid: d.id, rating: v.rating || 0, text: v.text || '',
+                       name: (nm && nm.indexOf('@') === -1) ? nm : 'مستخدم', ts: v.ts });
         if (me && d.id === me.uid) mine = v;
       });
       renderSummary(); renderList(); renderForm();
