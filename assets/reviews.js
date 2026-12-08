@@ -68,7 +68,7 @@ async function boot() {
     return;
   }
 
-  const app = mod.app.initializeApp(CFG);
+  const app = (mod.app.getApps && mod.app.getApps().length) ? mod.app.getApps()[0] : mod.app.initializeApp(CFG);
   const auth = mod.auth.getAuth(app);
   const db = mod.db.getFirestore(app);
   const colRef = mod.db.collection(db, 'app_reviews', APP_ID, 'items');
