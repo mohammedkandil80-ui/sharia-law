@@ -71,25 +71,23 @@ async function boot() {
     return;
   }
 
-  let mod;
+  let appMod, authMod, fsMod;
   try {
-    const [appMod, authMod, fsMod] = await Promise.all([
+    const mods = await Promise.all([
       import(SDK + '/firebase-app.js'),
       import(SDK + '/firebase-auth.js'),
       import(SDK + '/firebase-firestore.js'),
     ]);
-    mod = { auth: authMod, db: fsMod };
-    const app = appMod.getApps && appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(CFG);
-    mod.authObj = authMod.getAuth(app);
-    mod.dbObj = fsMod.getFirestore(app);
+    appMod = mods[0]; authMod = mods[1]; fsMod = mods[2];
   } catch (e) {
     host.innerHTML = box('<h3 style="margin:0 0 6px;font-size:17px">حسابك على المتجر</h3>' +
       note('تعذّر تحميل الحساب. جرّب تحديث الصفحة.') + downloadBlock());
     return;
   }
 
-  const { auth, db } = mod;
-  const A = mod.auth;
+  const app = (appMod.getApps && appMod.getApps().length) ? appMod.getApps()[0] : appMod.initializeApp(CFG);
+  const auth = authMod.getAuth(app);
+  const db = fsMod.getFirestore(app);
 
   function guestView() {
     host.innerHTML = box(
@@ -102,8 +100,8 @@ async function boot() {
     const b = $('ac-in');
     if (b) b.onclick = async () => {
       try {
-        const provider = new A.GoogleAuthProvider();
-        await A.signInWithPopup(auth, provider);
+        const provider = new authMod.GoogleAuthProvider();
+        await authMod.signInWithPopup(auth, provider);
       } catch (e) {
         host.innerHTML += note(authError((e && e.code) || ''), '#b91c1c');
       }
@@ -146,34 +144,33 @@ async function boot() {
           '<div style="margin-top:10px;font-size:13px;color:#374151">تقدمي: ' +
             stats.progress + ' مادة بدأت فيها · ' + stats.exams + ' امتحان · ' + stats.games + ' لعبة' +
           '</div>'
-        : note('حسابك مسجّل، لكن ملفك في التطبيق لسه مش متكوّن. افتح التطبيق وكمّل ملفك وهتلاقي بياناتك هنا.') ) +
+        : note('حسابك مسجّل، لكن ملفك في التطبيق لسه مش متكوّن. افتح التطبيق وكمّل ملفك وهتلاقي بياناتك هنا.')) +
       note('البيانات دي بتتقرأ من حسابك في التطبيق — نفس البيانات، مش نسخة تانية.') +
       downloadBlock());
 
     const out = $('ac-out');
-    if (out) out.onclick = () => A.signOut(auth);
+    if (out) out.onclick = () => authMod.signOut(auth);
   }
 
-  A.onAuthStateChanged(auth, async (user) => {
+  authMod.onAuthStateChanged(auth, async (user) => {
     if (!user) { guestView(); return; }
     host.innerHTML = box('<h3 style="margin:0 0 6px;font-size:17px">حسابك على المتجر</h3>' + note('بيتحمّل بياناتك…'));
 
-    const { getDoc, doc, getDocs, collection, limit, query } = mod.db;
     let profile = null, points = 0;
     const stats = { progress: 0, exams: 0, games: 0 };
 
     try {
-      const snap = await getDoc(doc(db, 'users', user.uid));
+      const snap = await fsMod.getDoc(fsMod.doc(db, 'users', user.uid));
       if (snap.exists()) profile = snap.data();
-    } catch (e) { /* مفيش صلاحية أو مفيش ملف */ }
+    } catch (e) { /* مفيش ملف أو مفيش صلاحية */ }
 
     try {
-      const p = await getDoc(doc(db, 'users', user.uid, 'meta', 'points'));
+      const p = await fsMod.getDoc(fsMod.doc(db, 'users', user.uid, 'meta', 'points'));
       if (p.exists()) points = Number((p.data() || {}).total || 0) || 0;
     } catch (e) { /* تجاهل */ }
 
     try {
-      const q = await getDocs(query(collection(db, 'users', user.uid, 'results'), limit(200)));
+      const q = await fsMod.getDocs(fsMod.query(fsMod.collection(db, 'users', user.uid, 'results'), fsMod.limit(200)));
       q.forEach((d) => {
         const m = d.data() || {};
         if (m.kind === 'game') stats.games++; else stats.exams++;
@@ -181,7 +178,7 @@ async function boot() {
     } catch (e) { /* تجاهل */ }
 
     try {
-      const pr = await getDocs(collection(db, 'users', user.uid, 'progress'));
+      const pr = await fsMod.getDocs(fsMod.collection(db, 'users', user.uid, 'progress'));
       stats.progress = pr.size;
     } catch (e) { /* تجاهل */ }
 
