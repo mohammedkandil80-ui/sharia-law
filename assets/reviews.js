@@ -107,6 +107,18 @@ async function boot() {
   function renderForm() {
     const el = $('rv-auth');
     if (!me) {
+      const inWebView = /Android/.test(navigator.userAgent) && /;\s*wv\)/.test(navigator.userAgent);
+      if (inWebView) {
+        el.innerHTML =
+          '<p style="margin:0;font-size:12.5px;color:#374151;line-height:1.9">' +
+            'التقييم محتاج تسجيل دخول، وجوجل مش بتسمح بالدخول جوه التطبيق. افتح المتجر في المتصفح وقيّم من هناك.' +
+          '</p>' +
+          '<a href="mkapps://open-external?url=' +
+            encodeURIComponent('https://mohammedkandil80-ui.github.io/sharia-law/store.html') +
+            '" style="display:inline-block;margin-top:8px;padding:8px 14px;border-radius:10px;' +
+            'font-size:13px;color:#111827;text-decoration:none;background:#f6f2e6">افتح المتجر في المتصفح</a>';
+        return;
+      }
       el.innerHTML =
         '<button class="btn btn-ghost" id="rv-google" type="button">سجّل دخولك عشان تقيّم</button>' +
         note('بنفس حساب التطبيق — مفيش تقييم من غير حساب.');
