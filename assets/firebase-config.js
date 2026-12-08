@@ -1,13 +1,10 @@
-/* إعدادات Firebase للويب — تُملأ من Firebase Console:
-   Project settings → General → Your apps → Web app (</>)
-   ومهم كمان: Authentication → Settings → Authorized domains
-   لازم يتضاف فيها: mohammedkandil80-ui.github.io
-   ملاحظة: المفاتيح دي عامة بطبيعتها (بتتشاف في أي موقع Firebase)، والحماية بتيجي من قواعد Firestore. */
+/* إعدادات Firebase لتطبيق الويب (مشروع sharia-law-67d47) — عامة وليست سرية */
 window.MK_FIREBASE_CONFIG = {
-  apiKey: "PUT_WEB_API_KEY",
-  authDomain: "PUT_PROJECT_ID.firebaseapp.com",
-  projectId: "PUT_PROJECT_ID",
-  storageBucket: "PUT_PROJECT_ID.appspot.com",
-  messagingSenderId: "PUT_SENDER_ID",
-  appId: "PUT_WEB_APP_ID"
+  apiKey: "AIzaSyDSDQFF5PoMetV3ulUUkHgI-Osf8kY5q3U",
+  authDomain: "sharia-law-67d47.firebaseapp.com",
+  projectId: "sharia-law-67d47",
+  storageBucket: "sharia-law-67d47.firebasestorage.app",
+  messagingSenderId: "1038789691177",
+  appId: "1:1038789691177:web:2c71537099657f79701938",
+  measurementId: "G-6E1E8DQ3BG"
 };
