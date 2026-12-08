@@ -62,6 +62,11 @@ function downloadBlock() {
   '</div>';
 }
 
+
+function shell(bodyHtml) {
+  return box('<h3 style="margin:0 0 6px;font-size:17px">حسابك على المتجر</h3>' + bodyHtml + downloadBlock());
+}
+
 async function boot() {
   const host = $('account');
   if (!host) return;
@@ -71,6 +76,8 @@ async function boot() {
       note('الحساب هيفتح قريباً — بنجهزها دلوقتي.') + downloadBlock());
     return;
   }
+
+  host.innerHTML = shell(note('بيتحمّل…'));
 
   let appMod, authMod, fsMod;
   try {
@@ -91,13 +98,11 @@ async function boot() {
   const db = fsMod.getFirestore(app);
 
   function guestView() {
-    host.innerHTML = box(
-      '<h3 style="margin:0 0 6px;font-size:17px">حسابك على المتجر</h3>' +
+    host.innerHTML = shell(
       '<p style="margin:0;font-size:13.5px;color:#374151;line-height:1.8">' +
         'سجّل دخولك بنفس حساب التطبيق، وهتلاقي بياناتك هنا: اسمك وفرقتك وموادك ونقاطك.</p>' +
       '<div style="margin-top:10px"><button class="btn btn-ghost" id="ac-in" type="button">سجّل دخولك بجوجل</button></div>' +
-      note('بتقرأ ملفك انت بس — مش بيانات حد تاني.') +
-      downloadBlock());
+      note('بتقرأ ملفك انت بس — مش بيانات حد تاني.'));
     const b = $('ac-in');
     if (b) b.onclick = async () => {
       try {
@@ -155,7 +160,7 @@ async function boot() {
 
   authMod.onAuthStateChanged(auth, async (user) => {
     if (!user) { guestView(); return; }
-    host.innerHTML = box('<h3 style="margin:0 0 6px;font-size:17px">حسابك على المتجر</h3>' + note('بيتحمّل بياناتك…'));
+    host.innerHTML = shell(note('بيتحمّل بياناتك…'));
 
     let profile = null, points = 0;
     const stats = { progress: 0, exams: 0, games: 0 };
