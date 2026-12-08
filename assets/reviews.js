@@ -124,7 +124,7 @@ async function boot() {
         '<span style="font-size:12px;color:#6b7280" id="rv-who">' + esc(me.email || me.displayName || 'حسابك') + '</span>' +
         '<button class="btn btn-ghost" id="rv-out" type="button" style="padding:4px 10px;font-size:12px">خروج</button>' +
       '</div>' +
-      '<textarea id="rv-text" maxlength="600" rows="3" placeholder="اكتب تعليقك (اختياري)" ' +
+      '<textarea id="rv-text" maxlength="600" rows="3" placeholder="اكتب تعليقك — مطلوب" ' +
         'style="margin-top:10px;width:100%;border:1px solid #d1d5db;border-radius:12px;padding:10px;font-family:inherit;font-size:13.5px;resize:vertical">' +
         esc(mine && mine.text ? mine.text : '') + '</textarea>' +
       '<div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
@@ -132,7 +132,8 @@ async function boot() {
           (mine ? 'حدّث تقييمي' : 'أرسل التقييم') + '</button>' +
         (mine ? '<button class="btn btn-ghost" id="rv-del" type="button" style="padding:7px 14px;font-size:12px">احذف تقييمي</button>' : '') +
         '<span id="rv-msg" style="font-size:12px;color:#6b7280"></span>' +
-      '</div>';
+      '</div>' +
+      '<div style="margin-top:6px;font-size:12px;color:#6b7280">التقييم نجوم + تعليق مع بعض — لازم تختار النجوم وتكتب تعليق.</div>';
 
     el.querySelectorAll('[data-star]').forEach((b) => {
       b.onclick = () => { picked = Number(b.dataset.star); renderForm(); };
@@ -143,6 +144,10 @@ async function boot() {
       const rating = picked || current;
       if (!rating) { $('rv-msg').textContent = 'اختار عدد النجوم الأول.'; return; }
       const text = ($('rv-text').value || '').trim().slice(0, 600);
+      if (text.length < 2) {
+        $('rv-msg').textContent = 'اكتب تعليقك الأول — التقييم نجوم وتعليق مع بعض.';
+        return;
+      }
       busy = true;
       $('rv-msg').textContent = 'بيتبعت…';
       try {
