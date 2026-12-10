@@ -117,9 +117,8 @@
     .bar nav{font-size:12px;gap:4px 10px}
   }
 </style>
-<style>[data-apk][aria-disabled="true"]{opacity:.6;cursor:wait;pointer-events:none}</style>
-<noscript><style>[data-apk][aria-disabled="true"]{cursor:default}</style></noscript>
-<script defer src="assets/apk-download.js?v=1"></script>
+<link rel="stylesheet" href="assets/apk-download.css?v=2">
+<script defer src="assets/apk-download.js?v=2"></script>
 </head>
 <body>
 
@@ -143,9 +142,7 @@
     <h1>شريعة وقانون</h1>
     <p class="tag">تطبيق مجاني لطلاب الشريعة والقانون: مذاكرة منظمة، وتدريب على الحالات القانونية وأحكام النقض، ومساعد ذكي.</p>
     <div class="cta">
-      <a id="dl-hero" class="btn btn-gold" data-apk="main" role="link" aria-disabled="true" rel="noopener">
-        تحميل التطبيق
-      </a>
+      <a class="btn btn-gold" href="#download">اختار نسخة شريعة وقانون</a>
       <a class="btn btn-ghost" href="#features">اعرف إيه اللي جواه</a>
     </div>
     <div class="meta">
@@ -280,19 +277,22 @@
     <div class="wrap"><div id="reviews"></div></div>
   </section>
 
-  <section id="download">
+  <section id="download" style="scroll-margin-top:70px">
     <div class="wrap">
       <div class="download">
         <h2>حمّل التطبيق</h2>
         <p>ملف واحد، تحمّله وتثبّته على موبايلك مباشرة. مفيش رسوم ومفيش تسجيل إجباري.</p>
-        <a id="dl-main" class="btn btn-gold" data-apk="main" role="link" aria-disabled="true" rel="noopener">
-          تحميل شريعة وقانون (APK)
-        </a>
-        <p data-apk-choice hidden style="font-size:13px;margin:10px 0 0;color:#C9C7C0">نسخة تانية: <a data-apk="other" role="link" aria-disabled="true" rel="noopener" style="color:#F1D476;font-weight:700">تحميل نسخة 32-بت</a></p>
-        <p style="font-size:13px;margin:10px 0 0;color:#C9C7C0">لو التحميل واقف أو بطيء، جرّب اللينك الاحتياطي: <a data-apk="mirror" role="link" aria-disabled="true" rel="noopener" style="color:#F1D476;font-weight:700">تحميل من سيرفر تاني</a></p>
+        <div class="apk-options" role="group" aria-label="اختار نسخة شريعة وقانون">
+          <a class="btn btn-gold" data-apk="64" role="link" aria-disabled="true" rel="noopener">تحميل 64-بت</a>
+          <a class="btn btn-gold" data-apk="32" role="link" aria-disabled="true" rel="noopener">تحميل 32-بت</a>
+        </div>
+        <p class="apk-help">لو التطبيق قال مش متوافق مع هاتفك، نزّل النسخة التانية</p>
+        <p class="apk-mirrors">لو التحميل بطيء، جرّب السيرفر الاحتياطي:
+          <a data-apk="mirror64" role="link" aria-disabled="true" style="color:#F1D476" rel="noopener">64-بت</a> ·
+          <a data-apk="mirror32" role="link" aria-disabled="true" style="color:#F1D476" rel="noopener">32-بت</a>
+        </p>
         <div class="dlmeta">
           <span>الإصدار <b data-apk-version>…</b></span>
-          <span>الحجم <b data-apk-size>…</b></span>
           <span>أندرويد 6.0 أو أحدث</span>
         </div>
       </div>

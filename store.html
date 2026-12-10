@@ -122,7 +122,6 @@
     .grid{grid-template-columns:1fr 1fr}
     .cta{flex-direction:row}
     .cta .btn{flex:1}
-    .app .acts{flex-direction:row}
     .app .acts .btn{flex:1}
     section{padding:50px 0}
   }
@@ -135,9 +134,8 @@
 "description":"متجر تطبيقات تعليمية عربية تُراجَع قبل النشر.",
 "publisher":{"@type":"Organization","@id":"https://mohammedkandil80-ui.github.io/sharia-law/#org","name":"MK Apps","url":"https://mohammedkandil80-ui.github.io/sharia-law/store.html","logo":"https://mohammedkandil80-ui.github.io/sharia-law/assets/icon.png","sameAs":["https://www.instagram.com/sharialaw11/","https://www.threads.com/@sharialaw11","https://www.tiktok.com/@sharialaw11","https://www.youtube.com/@sharialaw11","https://www.facebook.com/people/%D8%B4%D8%B1%D9%8A%D8%B9%D8%A9-%D9%88%D9%82%D8%A7%D9%86%D9%88%D9%86/61596954013762/","https://github.com/mohammedkandil80-ui"]}}
 </script>
-<style>[data-apk][aria-disabled="true"]{opacity:.6;cursor:wait;pointer-events:none}</style>
-<noscript><style>[data-apk][aria-disabled="true"]{cursor:default}</style></noscript>
-<script defer src="assets/apk-download.js?v=1"></script>
+<link rel="stylesheet" href="assets/apk-download.css?v=2">
+<script defer src="assets/apk-download.js?v=2"></script>
 </head>
 <body>
 
@@ -166,9 +164,7 @@
     <h1>متجر MK Apps</h1>
     <p class="tag">تطبيقات تعليمية عربية، بنراجعها بنفسنا قبل ما تنزل عندك. بنبدأ بتطبيقنا، والباب مفتوح لأي مطوّر عنده تطبيق تعليمي جدير بالنشر.</p>
     <div class="cta">
-      <a class="btn btn-gold" data-apk="main" role="link" aria-disabled="true" rel="noopener">
-        حمّل شريعة وقانون
-      </a>
+      <a class="btn btn-gold" href="#sharia-law-download">اختار نسخة شريعة وقانون</a>
       <a class="btn btn-ghost" href="#submit">عندي تطبيق أقدّمه</a>
     </div>
     <div class="meta">
@@ -199,15 +195,18 @@
           <span>بدون إعلانات</span>
           <span>بدون اشتراك</span>
           <span>الإصدار <b data-apk-version>…</b></span>
-          <span data-apk-size>…</span>
           <span>أندرويد 6.0 أو أحدث</span>
         </div>
         <div class="acts">
-          <a class="btn btn-gold" data-apk="main" role="link" aria-disabled="true" rel="noopener">
-            تحميل شريعة وقانون (APK)
-          </a>
-          <p data-apk-choice hidden style="font-size:13px;margin:10px 0 0;color:#5c5c66">نسخة تانية: <a data-apk="other" role="link" aria-disabled="true" rel="noopener" style="color:#0f5132;font-weight:700">تحميل نسخة 32-بت</a></p>
-        <p style="font-size:13px;margin:10px 0 0;color:#5c5c66">لو التحميل واقف أو بطيء، جرّب اللينك الاحتياطي: <a data-apk="mirror" role="link" aria-disabled="true" style="color:#0f5132;font-weight:700">تحميل من سيرفر تاني</a></p>
+          <div id="sharia-law-download" style="scroll-margin-top:80px" class="apk-options" role="group" aria-label="اختار نسخة شريعة وقانون">
+          <a class="btn btn-gold" data-apk="64" role="link" aria-disabled="true" rel="noopener">تحميل 64-بت</a>
+          <a class="btn btn-gold" data-apk="32" role="link" aria-disabled="true" rel="noopener">تحميل 32-بت</a>
+        </div>
+        <p class="apk-help">لو التطبيق قال مش متوافق مع هاتفك، نزّل النسخة التانية</p>
+        <p class="apk-mirrors">لو التحميل بطيء، جرّب السيرفر الاحتياطي:
+          <a data-apk="mirror64" role="link" aria-disabled="true" style="color:#0f5132" rel="noopener">64-بت</a> ·
+          <a data-apk="mirror32" role="link" aria-disabled="true" style="color:#0f5132" rel="noopener">32-بت</a>
+        </p>
           <a class="btn btn-ghost" href="index.html">تفاصيل التطبيق</a>
         </div>
       </article>

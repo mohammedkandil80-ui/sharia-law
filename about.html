@@ -99,9 +99,8 @@
   .bar nav{font-size:13px;gap:10px}
   @media (max-width:400px){.bar nav a:nth-child(2){display:none}}
 </style>
-<style>[data-apk][aria-disabled="true"]{opacity:.6;cursor:wait;pointer-events:none}</style>
-<noscript><style>[data-apk][aria-disabled="true"]{cursor:default}</style></noscript>
-<script defer src="assets/apk-download.js?v=1"></script>
+<link rel="stylesheet" href="assets/apk-download.css?v=2">
+<script defer src="assets/apk-download.js?v=2"></script>
 </head>
 <body>
 <header class="site">
@@ -136,9 +135,15 @@
       <p>تطبيق أندرويد مجاني لطلاب كليات الشريعة والقانون ومعاهد المعاونين القضائيين: مواد دراسية منظمة حسب الفرقة والترم، وقسم «التأهيل» فيه حالات قانونية من القانون المصري وأحكام محكمة النقض وأسئلة فقهية، ومساعد ذكي، وامتحانات وملخصات، وألعاب تعليمية للمراجعة.</p>
       <p>التطبيق مجاني بالكامل: بدون إعلانات، وبدون اشتراك، وبدون نسخة مدفوعة. وبيشتغل على أندرويد 6.0 أو أحدث.</p>
       <p>التطبيق وسيلة مساعدة على المذاكرة، ومش بديل عن المحاضرات أو الكتب، ولا يُعد استشارة قانونية أو فتوى.</p>
-      <p><a class="btn btn-gold" data-apk="main" role="link" aria-disabled="true" rel="noopener">تحميل شريعة وقانون</a></p>
-      <p data-apk-choice hidden style="font-size:13px;margin:10px 0 0;color:#5c5c66">نسخة تانية: <a data-apk="other" role="link" aria-disabled="true" rel="noopener" style="color:#0f5132;font-weight:700">تحميل نسخة 32-بت</a></p>
-        <p style="font-size:13px;margin:10px 0 0;color:#5c5c66">لو التحميل واقف أو بطيء، جرّب اللينك الاحتياطي: <a data-apk="mirror" role="link" aria-disabled="true" style="color:#0f5132;font-weight:700">تحميل من سيرفر تاني</a></p>
+      <div class="apk-options" role="group" aria-label="اختار نسخة شريعة وقانون">
+          <a class="btn btn-gold" data-apk="64" role="link" aria-disabled="true" rel="noopener">تحميل 64-بت</a>
+          <a class="btn btn-gold" data-apk="32" role="link" aria-disabled="true" rel="noopener">تحميل 32-بت</a>
+        </div>
+        <p class="apk-help">لو التطبيق قال مش متوافق مع هاتفك، نزّل النسخة التانية</p>
+        <p class="apk-mirrors">لو التحميل بطيء، جرّب السيرفر الاحتياطي:
+          <a data-apk="mirror64" role="link" aria-disabled="true" style="color:#0f5132" rel="noopener">64-بت</a> ·
+          <a data-apk="mirror32" role="link" aria-disabled="true" style="color:#0f5132" rel="noopener">32-بت</a>
+        </p>
     </div>
   </section>
 
