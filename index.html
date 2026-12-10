@@ -347,7 +347,8 @@
   fetch('https://sharia-law-ai.sharia-law.workers.dev/app/version.json',{cache:'no-store'})
     .then(function(r){return r.json()})
     .then(function(v){
-      var u64=v&&v.apkUrl64, u32=v&&v.apkUrl32;
+      function fast(u){var m=String(u||'').match(/\/downloads\/([A-Za-z0-9._-]+\.apk)/);return m?('https://sharia-law-dl.sharia-law.workers.dev/'+m[1]):String(u||'');}
+      var u64=fast(v&&v.apkUrl64), u32=fast(v&&v.apkUrl32);
       if(!u32) return;
       alt.href=u32;
       if(u64){ hero.href=u64; main.href=u64; }
