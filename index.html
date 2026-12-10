@@ -140,7 +140,7 @@
     <h1>شريعة وقانون</h1>
     <p class="tag">تطبيق مجاني لطلاب الشريعة والقانون: مذاكرة منظمة، وتدريب على الحالات القانونية وأحكام النقض، ومساعد ذكي.</p>
     <div class="cta">
-      <a class="btn btn-gold" href="https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.2.7-v10-release.apk" rel="noopener">
+      <a id="dl-hero" class="btn btn-gold" href="https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.2.7-v10-release.apk" rel="noopener">
         تحميل التطبيق
       </a>
       <a class="btn btn-ghost" href="#features">اعرف إيه اللي جواه</a>
@@ -282,9 +282,10 @@
       <div class="download">
         <h2>حمّل التطبيق</h2>
         <p>ملف واحد، تحمّله وتثبّته على موبايلك مباشرة. مفيش رسوم ومفيش تسجيل إجباري.</p>
-        <a class="btn btn-gold" href="https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.2.7-v10-release.apk" rel="noopener">
+        <a id="dl-main" class="btn btn-gold" href="https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.2.7-v10-release.apk" rel="noopener">
           تحميل شريعة وقانون (APK)
         </a>
+        <p id="dl-arch" style="display:none;font-size:13px;margin:10px 0 0;color:#5c5c66">لو ظهرت رسالة «التطبيق لم يتم تثبيته»، جرّب نسخة الأجهزة القديمة (32-بت): <a id="dl-alt" href="https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.2.7-v10-release.apk" rel="noopener" style="color:#0f5132;font-weight:700">تحميل نسخة 32-بت</a></p>
         <p style="font-size:13px;margin:10px 0 0;color:#5c5c66">لو التحميل واقف أو بطيء، جرّب اللينك الاحتياطي: <a href="downloads/sharia-law-1.2.7-v10-release.apk" rel="noopener" style="color:#0f5132;font-weight:700">تحميل من سيرفر تاني</a></p>
         <div class="dlmeta">
           <span>الإصدار <b id="ver">1.2.7</b> · v10</span>
@@ -338,5 +339,27 @@
 <script>/*visitor counter, no cookies*/!function(){try{var u="https://sharia-law-stats.sharia-law.workers.dev/hit?p="+encodeURIComponent(location.pathname),f=function(){try{navigator.sendBeacon?navigator.sendBeacon(u):fetch(u,{method:"POST",keepalive:!0,mode:"no-cors"})}catch(e){}};"complete"===document.readyState?f():addEventListener("load",f,{once:!0})}catch(e){}}();</script>
 <script src="assets/firebase-config.js?v=8.0"></script>
 <script type="module" src="assets/reviews.js?v=8.3"></script>
+<script>
+(function(){
+  var hero=document.getElementById('dl-hero'), main=document.getElementById('dl-main'),
+      alt=document.getElementById('dl-alt'), arch=document.getElementById('dl-arch');
+  if(!hero||!main||!alt||!arch) return;
+  fetch('https://sharia-law-ai.sharia-law.workers.dev/app/version.json',{cache:'no-store'})
+    .then(function(r){return r.json()})
+    .then(function(v){
+      var u64=v&&v.apkUrl64, u32=v&&v.apkUrl32;
+      if(!u32) return;
+      alt.href=u32;
+      if(u64){ hero.href=u64; main.href=u64; }
+      arch.style.display='block';
+      var d=navigator.userAgentData;
+      if(d&&d.getHighEntropyValues){
+        d.getHighEntropyValues(['bitness']).then(function(h){
+          if(h.bitness==='32'){ hero.href=u32; main.href=u32; }
+        }).catch(function(){});
+      }
+    }).catch(function(){});
+})();
+</script>
 </body>
 </html>
