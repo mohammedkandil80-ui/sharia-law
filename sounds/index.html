@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أصوات تطبيق شريعة وقانون</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{--gold:#c9a227;--ink:#111;--muted:#5b6270;--line:#e6e3da;--bg:#faf8f2}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+  header{background:#111;color:#fff;padding:22px 16px;text-align:center}
+  header h1{margin:0;font-size:20px}
+  header p{margin:6px 0 0;color:#c9c9c9;font-size:14px}
+  main{max-width:640px;margin:0 auto;padding:16px 14px 48px}
+  h2{font-size:17px;margin:26px 0 10px;padding-right:10px;border-right:4px solid var(--gold)}
+  .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;display:flex;align-items:center;gap:12px}
+  .item .name{flex:1;font-size:16px;font-weight:600}
+  .item .meta{display:block;font-size:12px;color:var(--muted);font-weight:400}
+  button.play{flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  button.play:active{transform:scale(.96)}
+  button.play[aria-pressed="true"]{background:#111}
+  audio{display:none}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>أصوات تطبيق شريعة وقانون</h1>
+  <p>اضغط على الزرار تسمع الصوت. الصفحة دي للمراجعة بس.</p>
+</header>
+<main>
+  <h2>الرنة الحالية</h2>
+  <div class="item">
+    <button class="play" type="button" aria-pressed="false" aria-label="تشغيل الرنة الحالية">▶</button>
+    <span class="name">الرنة الحالية<span class="meta">ring.wav — اللي جوه التطبيق دلوقتي</span></span>
+    <audio preload="none" src="ring.wav"></audio>
+  </div>
+
+  <h2>الإشعار</h2>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل إشعار 1">▶</button><span class="name">إشعار 1<span class="meta">notif-1.mp3</span></span><audio preload="none" src="notif-1.mp3"></audio></div>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل إشعار 2">▶</button><span class="name">إشعار 2<span class="meta">notif-2.mp3</span></span><audio preload="none" src="notif-2.mp3"></audio></div>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل إشعار 3">▶</button><span class="name">إشعار 3<span class="meta">notif-3.mp3</span></span><audio preload="none" src="notif-3.mp3"></audio></div>
+
+  <h2>النشر</h2>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل نشر 1">▶</button><span class="name">نشر 1<span class="meta">post-1.mp3</span></span><audio preload="none" src="post-1.mp3"></audio></div>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل نشر 2">▶</button><span class="name">نشر 2<span class="meta">post-2.mp3</span></span><audio preload="none" src="post-2.mp3"></audio></div>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل نشر 3">▶</button><span class="name">نشر 3<span class="meta">post-3.mp3</span></span><audio preload="none" src="post-3.mp3"></audio></div>
+
+  <h2>القصة</h2>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل قصة 1">▶</button><span class="name">قصة 1<span class="meta">story-1.mp3</span></span><audio preload="none" src="story-1.mp3"></audio></div>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل قصة 2">▶</button><span class="name">قصة 2<span class="meta">story-2.mp3</span></span><audio preload="none" src="story-2.mp3"></audio></div>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل قصة 3">▶</button><span class="name">قصة 3<span class="meta">story-3.mp3</span></span><audio preload="none" src="story-3.mp3"></audio></div>
+
+  <h2>الرنة</h2>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل رنة 1">▶</button><span class="name">رنة 1<span class="meta">ring-1.mp3</span></span><audio preload="none" src="ring-1.mp3"></audio></div>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل رنة 2">▶</button><span class="name">رنة 2<span class="meta">ring-2.mp3</span></span><audio preload="none" src="ring-2.mp3"></audio></div>
+  <div class="item"><button class="play" type="button" aria-pressed="false" aria-label="تشغيل رنة 3">▶</button><span class="name">رنة 3<span class="meta">ring-3.mp3</span></span><audio preload="none" src="ring-3.mp3"></audio></div>
+</main>
+<footer>MK Apps — صفحة مساعدة، مش جزء من المتجر.</footer>
+<script>
+  var current = null;
+  document.querySelectorAll('.item').forEach(function (item) {
+    var btn = item.querySelector('.play');
+    var audio = item.querySelector('audio');
+    btn.addEventListener('click', function () {
+      if (current && current !== audio) {
+        current.pause();
+        current.currentTime = 0;
+        var prev = document.querySelector('.play[aria-pressed="true"]');
+        if (prev) { prev.setAttribute('aria-pressed', 'false'); prev.textContent = '▶'; }
+      }
+      if (audio.paused) {
+        audio.play();
+        btn.setAttribute('aria-pressed', 'true');
+        btn.textContent = '❚❚';
+        current = audio;
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = '▶';
+        current = null;
+      }
+    });
+    audio.addEventListener('ended', function () {
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = '▶';
+      current = null;
+    });
+  });
+</script>
+</body>
+</html>
