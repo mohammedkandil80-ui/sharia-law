@@ -2,7 +2,7 @@
   const worker = 'https://sharia-law-dl.sharia-law.workers.dev';
   const pages = 'https://mohammedkandil80-ui.github.io';
   const downloadPath = '/sharia-law/downloads/';
-  const fallback = { versionName: '1.3.6', apkUrl64: `${worker}/sharia-law-1.3.6-arm64.apk`, apkUrl32: `${worker}/sharia-law-1.3.6-arm32.apk` };
+  const fallback = { versionName: '1.3.6', apkUrl: `${worker}/sharia-law-1.3.6-universal.apk`, apkUrl64: `${worker}/sharia-law-1.3.6-arm64.apk`, apkUrl32: `${worker}/sharia-law-1.3.6-arm32.apk` };
   const apk = (value) => {
     try {
       const url = new URL(value);
@@ -30,6 +30,11 @@
     });
   };
   getManifest().then(data => {
+    const uni = apk(data.apkUrl);
+    if (uni) {
+      setLink('[data-apk="universal"]', `${worker}/${uni}`);
+      setLink('[data-apk="mirror-universal"]', `${pages}${downloadPath}${uni}`);
+    }
     for (const bits of ['64', '32']) {
       const name = apk(data[`apkUrl${bits}`]);
       setLink(`[data-apk="${bits}"]`, `${worker}/${name}`);
