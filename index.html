@@ -446,9 +446,7 @@ gtag('config', 'G-819C407SVN');
       var meta = [];
       if (r.date) meta.push(fmtDate(r.date));
       if (r.size) meta.push(mb(r.size));
-      var btn = isTop
-        ? '<a class="vbtn" data-apk="universal" role="link" aria-disabled="true" rel="noopener">تحميل' + DL + '</a>'
-        : '<a class="vbtn" href="' + esc(r.url) + '" rel="noopener" download>تحميل' + DL + '</a>';
+      var btn = '<a class="vbtn" href="' + esc(r.url) + '" rel="noopener" download>تحميل' + DL + '</a>';
       html += '<li class="vrow' + (isTop ? ' is-new' : '') + '">'
         + '<div class="vmain"><span class="vnum">' + esc(r.v) + '</span>'
         + (isTop ? '<span class="vtag">الأحدث</span>' : '')
@@ -465,7 +463,9 @@ gtag('config', 'G-819C407SVN');
       if (!d || typeof d.versionName !== 'string') return;
       var bytes = Number(d.size64 || d.size || 0);
       var known = FILES.filter(function (f) { return cmp(f.v, d.versionName) === 0; })[0];
-      draw({ v: d.versionName, date: known ? known.date : '', size: bytes || (known ? known.size : 0), url: 'APK' });
+      var url = typeof d.apkUrl === 'string' && d.apkUrl ? d.apkUrl
+        : (typeof d.apkUrl64 === 'string' ? d.apkUrl64 : (known ? known.url : ''));
+      draw({ v: d.versionName, date: known ? known.date : '', size: bytes || (known ? known.size : 0), url: url });
     })
     .catch(function () { /* القايمة بتفضل زي ما هي من FILES */ });
 })();
