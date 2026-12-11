@@ -42,6 +42,11 @@
   .bar nav a:hover{color:var(--ink)}
   .bar .name{white-space:nowrap}
   @media(max-width:560px){ .bar nav .nav-app{display:none} .bar .name{font-size:16px} .bar nav{gap:12px;font-size:13.5px} }
+  @media(max-width:379.98px){
+    .bar{flex-wrap:wrap;row-gap:2px}
+    .bar nav{order:3;flex:1 0 100%;margin-inline-start:0;justify-content:flex-start;flex-wrap:wrap;padding-bottom:3px}
+    #acct{order:2}
+  }
   .cover{
     position:relative;margin:18px 0 0;border-radius:20px;overflow:hidden;
     border:1px solid var(--line);box-shadow:0 14px 34px rgba(23,24,26,.14);
