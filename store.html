@@ -85,6 +85,13 @@
   .meta span{display:inline-flex;align-items:center;gap:6px}
   .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
   section{padding:36px 0}
+  .strip{
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:6px 20px 20px;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  }
+  .shot{flex:0 0 auto;width:min(60vw,250px);scroll-snap-align:start;margin:0}
+  .shot img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 12px 26px rgba(23,24,26,.13)}
+  .shot figcaption{font-size:13.5px;color:var(--ink-soft);text-align:center;margin-top:9px;line-height:1.5}
   h2{font-size:clamp(21px,5.3vw,26px);margin:0 0 6px;letter-spacing:-.3px}
   .sub{color:var(--ink-soft);margin:0 0 22px;font-size:16px}
   .app{
@@ -331,6 +338,39 @@ gtag('config', 'G-819C407SVN');
 
       <div id="reviews" style="margin-top:18px"></div>
 
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>من جوه التطبيق</h2>
+      <p class="sub">لقطات حقيقية من التطبيق على الموبايل.</p>
+    </div>
+    <div class="strip" role="list">
+      <figure class="shot" role="listitem">
+        <img src="assets/screens/app-home.webp" width="1080" height="2160" alt="الشاشة الرئيسية: عدد المواد والملفات، وآخر وقفة، وتحدي اليوم" loading="lazy" decoding="async">
+        <figcaption>الرئيسية: موادك ومكتبتك وخطة مذاكرتك في شاشة واحدة</figcaption>
+      </figure>
+      <figure class="shot" role="listitem">
+        <img src="assets/screens/app-subjects.webp" width="1080" height="2160" alt="شاشة المواد: المواد مقسومة على الترم الأول والثاني مع نسبة التقدم وخطة المذاكرة" loading="lazy" decoding="async">
+        <figcaption>المواد: كل موادك على الترم، مع خطة المذاكرة والتذكير</figcaption>
+      </figure>
+      <figure class="shot" role="listitem">
+        <img src="assets/screens/app-discover.webp" width="1080" height="2160" alt="شاشة اكتشف: منشورات الطلاب بالفئات، والستوري، وقصتك" loading="lazy" decoding="async">
+        <figcaption>اكتشف: مجتمع الطلاب، أسئلة ومقالات وستوري</figcaption>
+      </figure>
+      <figure class="shot" role="listitem">
+        <img src="assets/screens/app-profile.webp" width="1080" height="2160" alt="شاشة البروفايل: النقاط والأوسمة والمتابعين وأزرار المتابعة والمراسلة" loading="lazy" decoding="async">
+        <figcaption>البروفايل: نقاطك وأوسمتك ومين بيتابعك</figcaption>
+      </figure>
+      <figure class="shot" role="listitem">
+        <img src="assets/screens/app-call.webp" width="1080" height="2160" alt="شاشة مكالمة صوتية جارية: كتم الصوت، ومكبر الصوت، وإنهاء المكالمة" loading="lazy" decoding="async">
+        <figcaption>المكالمة: مكالمة صوتية جوه التطبيق</figcaption>
+      </figure>
+      <figure class="shot" role="listitem">
+        <img src="assets/screens/app-students.webp" width="1080" height="2160" alt="شاشة الطلاب: البحث عن طالب، والفرقة الدراسية، وزرار المتابعة" loading="lazy" decoding="async">
+        <figcaption>الطلاب: دور على أي طالب وتابعه</figcaption>
+      </figure>
     </div>
   </section>
 
