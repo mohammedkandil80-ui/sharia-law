@@ -198,16 +198,8 @@ gtag('config', 'G-819C407SVN');
     <div class="wrap">
       <h2>الإصدارات</h2>
       <p class="sub">أحدث إصدار جاهز للتحميل، وكل الإصدارات اللي عندنا ملف ليها تحت.</p>
-      <ul class="vlist">
-        <li class="vrow is-new">
-          <div class="vmain"><span class="vnum">1.3.8</span><span class="vtag">الأحدث</span><span class="vmeta">١١ ديسمبر ٢٠٢٦ · <bdi>57.28 MB</bdi></span></div>
-          <a class="vbtn" data-apk="universal" role="link" aria-disabled="true" rel="noopener">تحميل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg></a>
-        </li>
-        <li class="vrow">
-          <div class="vmain"><span class="vnum">1.3.7</span><span class="vmeta">١١ ديسمبر ٢٠٢٦ · <bdi>57.29 MB</bdi></span></div>
-          <a class="vbtn" href="https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.7-universal.apk" rel="noopener" download>تحميل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg></a>
-        </li>
-      </ul>
+      <ul class="vlist" id="vlist" aria-live="polite"></ul>
+      <noscript><p class="vnote">قايمة الإصدارات بتحتاج JavaScript — استخدم زرار «تنزيل أحدث إصدار» فوق.</p></noscript>
     </div>
   </section>
 
@@ -402,5 +394,81 @@ gtag('config', 'G-819C407SVN');
 <script src="assets/firebase-config.js?v=8.0"></script>
 <script type="module" src="assets/reviews.js?v=8.3"></script>
 <noscript><p style="text-align:center">فعّل JavaScript لاختيار نسخة التطبيق المناسبة.</p></noscript>
+<script>
+/* قايمة الإصدارات — القاعدة كلها هنا، مفيش صفوف مكتوبة بالإيد:
+   ١) أقدم إصدار يتعرض هو 1.3.7، وأي إصدار أقدم منه مبيتعرضش خالص.
+   ٢) مفيش إصدار من غير ملف: أي إدخال مالوش لينك بيتم تجاهله.
+   ٣) الترتيب من الأحدث للأقدم، والأحدث بيتعلّم «الأحدث».
+   ٤) أحدث إصدار بييجي من downloads/app/version.json، فأي نسخة جديدة تتضاف لوحدها. */
+(function () {
+  var MIN = '1.3.7';
+  var FILES = [
+    { v: '1.3.8', date: '2026-12-11', size: 60067134, url: 'https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.8-universal.apk' },
+    { v: '1.3.7', date: '2026-12-11', size: 60071230, url: 'https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.7-universal.apk' }
+  ];
+  var ul = document.getElementById('vlist');
+  if (!ul) return;
+
+  function nums(v) { return String(v).split('.').map(function (n) { return parseInt(n, 10) || 0; }); }
+  function cmp(a, b) {
+    var x = nums(a), y = nums(b);
+    for (var i = 0; i < Math.max(x.length, y.length); i++) {
+      var d = (x[i] || 0) - (y[i] || 0);
+      if (d) return d;
+    }
+    return 0;
+  }
+  function mb(bytes) { return (bytes / 1048576).toFixed(2) + ' MB'; }
+  function fmtDate(iso) {
+    var d = new Date(iso + 'T00:00:00');
+    if (isNaN(d.getTime())) return '';
+    try { return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return iso; }
+  }
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg>';
+
+  function draw(latest) {
+    var rows = FILES.filter(function (f) { return f && f.url && f.v && cmp(f.v, MIN) >= 0; });
+    if (latest && cmp(latest.v, MIN) >= 0 && !rows.some(function (r) { return cmp(r.v, latest.v) === 0; })) {
+      rows.push(latest);
+    }
+    if (!rows.length) { ul.innerHTML = ''; return; }
+    rows.sort(function (a, b) { return cmp(b.v, a.v); });
+    var top = rows[0];
+    var html = '';
+    rows.forEach(function (r) {
+      var isTop = cmp(r.v, top.v) === 0;
+      var meta = [];
+      if (r.date) meta.push(fmtDate(r.date));
+      if (r.size) meta.push(mb(r.size));
+      var btn = isTop
+        ? '<a class="vbtn" data-apk="universal" role="link" aria-disabled="true" rel="noopener">تحميل' + DL + '</a>'
+        : '<a class="vbtn" href="' + esc(r.url) + '" rel="noopener" download>تحميل' + DL + '</a>';
+      html += '<li class="vrow' + (isTop ? ' is-new' : '') + '">'
+        + '<div class="vmain"><span class="vnum">' + esc(r.v) + '</span>'
+        + (isTop ? '<span class="vtag">الأحدث</span>' : '')
+        + (meta.length ? '<span class="vmeta">' + meta.join(' · ') + '</span>' : '')
+        + '</div>' + btn + '</li>';
+    });
+    ul.innerHTML = html;
+  }
+
+  draw(null);
+  fetch('downloads/app/version.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || typeof d.versionName !== 'string') return;
+      var bytes = Number(d.size64 || d.size || 0);
+      var known = FILES.filter(function (f) { return cmp(f.v, d.versionName) === 0; })[0];
+      draw({ v: d.versionName, date: known ? known.date : '', size: bytes || (known ? known.size : 0), url: 'APK' });
+    })
+    .catch(function () { /* القايمة بتفضل زي ما هي من FILES */ });
+})();
+</script>
 </body>
 </html>
