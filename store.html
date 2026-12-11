@@ -193,6 +193,7 @@
   .apps-empty{margin:16px 0 0;text-align:center;color:var(--ink-soft);font-size:14.5px}
   .apps-sec .apk-mirrors{margin:14px 0 0;text-align:center;font-size:13px;color:var(--ink-soft)}
   .apps-sec .apk-mirrors a{color:var(--gold-dark)}
+  .apps-sec .apk-mirrors[hidden]{display:none}
   .apps-empty[hidden]{display:none}
   @media(max-width:359.98px){
     .acard{padding:14px 10px 12px}
@@ -306,7 +307,7 @@ gtag('config', 'G-819C407SVN');
 
       <p class="apps-empty" id="appsEmpty" hidden>مفيش تطبيق بالاسم ده. جرّب كلمة تانية أو اختار «الكل».</p>
 
-      <p class="apk-mirrors">لو التحميل بطيء، جرّب السيرفر الاحتياطي:
+      <p class="apk-mirrors" id="apkMirror">لو التحميل بطيء، جرّب السيرفر الاحتياطي:
         <a data-apk="mirror-universal" role="link" aria-disabled="true" rel="noopener">تحميل</a>
       </p>
 
@@ -395,6 +396,8 @@ gtag('config', 'G-819C407SVN');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.acard'));
   var empty = document.getElementById('appsEmpty');
+  var mirror = document.getElementById('apkMirror');
+  var liveCard = document.querySelector('.acard.is-live');
   if (!input || !cards.length) return;
   var filter = 'all';
 
@@ -418,6 +421,7 @@ gtag('config', 'G-819C407SVN');
       if (ok) shown++;
     });
     if (empty) empty.hidden = shown > 0;
+    if (mirror) mirror.hidden = !(liveCard && !liveCard.hidden);
   }
 
   chips.forEach(function (chip) {
