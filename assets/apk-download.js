@@ -2,7 +2,7 @@
   const worker = 'https://sharia-law-dl.sharia-law.workers.dev';
   const pages = 'https://mohammedkandil80-ui.github.io';
   const downloadPath = '/sharia-law/downloads/';
-  const fallback = { versionName: '1.3.6', apkUrl: `${worker}/sharia-law-1.3.6-universal.apk`, apkUrl64: `${worker}/sharia-law-1.3.6-arm64.apk`, apkUrl32: `${worker}/sharia-law-1.3.6-arm32.apk` };
+  const fallback = { versionName: '1.3.8', apkUrl: `${worker}/sharia-law-1.3.8-universal.apk`, apkUrl64: `${worker}/sharia-law-1.3.8-universal.apk`, apkUrl32: `${worker}/sharia-law-1.3.8-universal.apk` };
   const apk = (value) => {
     try {
       const url = new URL(value);
