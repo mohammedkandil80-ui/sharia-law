@@ -2,7 +2,7 @@
   const worker = 'https://sharia-law-dl.sharia-law.workers.dev';
   const pages = 'https://mohammedkandil80-ui.github.io';
   const downloadPath = '/sharia-law/downloads/';
-  const fallback = { versionName: '1.2.8', apkUrl64: `${worker}/sharia-law-1.2.8-arm64.apk`, apkUrl32: `${worker}/sharia-law-1.2.8-arm32.apk` };
+  const fallback = { versionName: '1.3.6', apkUrl64: `${worker}/sharia-law-1.3.6-arm64.apk`, apkUrl32: `${worker}/sharia-law-1.3.6-arm32.apk` };
   const apk = (value) => {
     try {
       const url = new URL(value);
@@ -15,7 +15,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 4500);
     try {
-      const response = await fetch('https://sharia-law-ai.sharia-law.workers.dev/app/version.json', {
+      const response = await fetch(`${pages}${downloadPath}app/version.json`, {
         cache: 'no-store', signal: controller.signal
       });
       if (!response.ok) return fallback;
