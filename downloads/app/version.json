@@ -1,16 +1,16 @@
 {
   "versionCode": 2024,
   "versionName": "1.3.9",
-  "apkUrl": "https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.9-universal.apk",
+  "apkUrl": "https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.9-2024-universal.apk",
   "sha256": "28456a6ca0b9fd088d4a89799caccd250c0244191b5562f77d8736fac91394ab",
   "size": 57902740,
   "notes": "نسخة جديدة من شريعة وقانون",
   "versionCode64": 2024,
   "versionCode32": 2024,
-  "apkUrl64": "https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.9-universal.apk",
+  "apkUrl64": "https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.9-2024-universal.apk",
   "sha256_64": "28456a6ca0b9fd088d4a89799caccd250c0244191b5562f77d8736fac91394ab",
   "size64": 57902740,
-  "apkUrl32": "https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.9-universal.apk",
+  "apkUrl32": "https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.9-2024-universal.apk",
   "sha256_32": "28456a6ca0b9fd088d4a89799caccd250c0244191b5562f77d8736fac91394ab",
   "size32": 57902740
 }
