@@ -2,7 +2,7 @@
   const worker = 'https://sharia-law-dl.sharia-law.workers.dev';
   const pages = 'https://mkapps-store.pages.dev';
   const downloadPath = '/downloads/';
-  const fallback = { versionName: '1.3.8', apkUrl: `${worker}/sharia-law-1.3.8-universal.apk`, apkUrl64: `${worker}/sharia-law-1.3.8-universal.apk`, apkUrl32: `${worker}/sharia-law-1.3.8-universal.apk` };
+  const fallback = { versionName: '1.3.10', apkUrl: 'https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.10-2025-universal.apk', apkUrl64: 'https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.10-2025-universal.apk', apkUrl32: 'https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.10-2025-universal.apk' };
   const apk = (value) => {
     try {
       const url = new URL(value);
@@ -15,7 +15,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 4500);
     try {
-      const response = await fetch(`${pages}${downloadPath}app/version.json`, {
+      const response = await fetch('downloads/app/version.json', {
         cache: 'no-store', signal: controller.signal
       });
       if (!response.ok) return fallback;
