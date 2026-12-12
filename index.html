@@ -25,7 +25,9 @@
     --paper:#FBFAF7; --line:#E8E4D9; --white:#fff;
   }
   *{box-sizing:border-box}
+  html{scroll-padding-top:76px}
   html,body{margin:0;padding:0}
+  a,button,summary,input,label,[role=link]{touch-action:manipulation}
   body{
     background:var(--paper); color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",Arial,sans-serif;
@@ -183,7 +185,7 @@ gtag('config', 'G-819C407SVN');
     <h1>شريعة وقانون</h1>
     <p class="tag">تطبيق مجاني لطلاب الشريعة والقانون: مذاكرة منظمة، وتدريب على الحالات القانونية وأحكام النقض، ومساعد ذكي.</p>
     <div class="cta">
-      <a class="btn btn-gold" data-apk="universal" role="link" aria-disabled="true" rel="noopener">تنزيل أحدث إصدار</a>
+      <a class="btn btn-gold" data-apk="universal" href="https://sharia-law-dl.sharia-law.workers.dev/latest.apk" rel="noopener">تنزيل أحدث إصدار</a>
       <a class="btn btn-ghost" href="#features">اعرف إيه اللي جواه</a>
     </div>
     <div class="meta">
@@ -341,13 +343,13 @@ gtag('config', 'G-819C407SVN');
         <h2>حمّل التطبيق</h2>
         <p>ملف واحد، تحمّله وتثبّته على موبايلك مباشرة. مفيش رسوم ومفيش تسجيل إجباري.</p>
         <div class="apk-options" role="group" aria-label="اختار نسخة شريعة وقانون">
-          <a class="btn btn-gold" data-apk="universal" role="link" aria-disabled="true" rel="noopener">تحميل التطبيق</a>
+          <a class="btn btn-gold" data-apk="universal" href="https://sharia-law-dl.sharia-law.workers.dev/latest.apk" rel="noopener">تحميل التطبيق</a>
         </div>
         <p class="apk-mirrors">لو التحميل بطيء، جرّب السيرفر الاحتياطي:
-          <a data-apk="mirror-universal" role="link" aria-disabled="true" style="color:#F1D476" rel="noopener">تحميل</a>
+          <a data-apk="mirror-universal" href="downloads/sharia-law-1.3.8-universal.apk" style="color:#F1D476" rel="noopener">تحميل</a>
         </p>
         <div class="dlmeta">
-          <span>الإصدار <b data-apk-version>…</b></span>
+          <span>الإصدار <b data-apk-version>1.3.8</b></span>
           <span>أندرويد 6.0 أو أحدث</span>
         </div>
       </div>
@@ -396,19 +398,41 @@ gtag('config', 'G-819C407SVN');
 
 <script>/*visitor counter, no cookies*/!function(){try{var u="https://sharia-law-stats.sharia-law.workers.dev/hit?p="+encodeURIComponent(location.pathname),f=function(){try{navigator.sendBeacon?navigator.sendBeacon(u):fetch(u,{method:"POST",keepalive:!0,mode:"no-cors"})}catch(e){}};"complete"===document.readyState?f():addEventListener("load",f,{once:!0})}catch(e){}}();</script>
 <script src="assets/firebase-config.js?v=8.0"></script>
-<script type="module" src="assets/reviews.js?v=8.3"></script>
+<script>
+/* التقييمات بتتحمّل لما تقرب من الشاشة — عشان الصفحة تفتح خفيفة */
+(function () {
+  var host = document.getElementById("reviews");
+  var done = false;
+  function load() {
+    if (done) return;
+    done = true;
+    var s = document.createElement("script");
+    s.type = "module";
+    s.src = "assets/reviews.js?v=8.3";
+    document.head.appendChild(s);
+  }
+  if (!host || !("IntersectionObserver" in window)) { load(); return; }
+  var io = new IntersectionObserver(function (es) {
+    for (var i = 0; i < es.length; i++) {
+      if (es[i].isIntersecting) { io.disconnect(); load(); return; }
+    }
+  }, { rootMargin: "700px 0px" });
+  io.observe(host);
+  setTimeout(load, 8000);
+})();
+</script>
 <noscript><p style="text-align:center">فعّل JavaScript لاختيار نسخة التطبيق المناسبة.</p></noscript>
 <script>
 /* قايمة الإصدارات — القاعدة كلها هنا، مفيش صفوف مكتوبة بالإيد:
    ١) أقدم إصدار يتعرض هو 1.3.7، وأي إصدار أقدم منه مبيتعرضش خالص.
-   ٢) مفيش إصدار من غير ملف: أي إدخال مالوش لينك بيتم تجاهله.
+   ٢) زرار التحميل بيظهر على الأحدث بس؛ أي إصدار أقدم بيتعرض من غير لينك تحميل.
    ٣) الترتيب من الأحدث للأقدم، والأحدث بيتعلّم «الأحدث».
    ٤) أحدث إصدار بييجي من downloads/app/version.json، فأي نسخة جديدة تتضاف لوحدها. */
 (function () {
   var MIN = '1.3.7';
   var FILES = [
     { v: '1.3.8', date: '2026-12-11', size: 60067134, url: 'https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.8-universal.apk' },
-    { v: '1.3.7', date: '2026-12-11', size: 60071230, url: 'https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.7-universal.apk' }
+    { v: '1.3.7', date: '2026-12-11', size: 60071230 }
   ];
   var ul = document.getElementById('vlist');
   if (!ul) return;
@@ -437,7 +461,7 @@ gtag('config', 'G-819C407SVN');
   var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg>';
 
   function draw(latest) {
-    var rows = FILES.filter(function (f) { return f && f.url && f.v && cmp(f.v, MIN) >= 0; });
+    var rows = FILES.filter(function (f) { return f && f.v && cmp(f.v, MIN) >= 0; });
     if (latest && cmp(latest.v, MIN) >= 0 && !rows.some(function (r) { return cmp(r.v, latest.v) === 0; })) {
       rows.push(latest);
     }
@@ -450,7 +474,9 @@ gtag('config', 'G-819C407SVN');
       var meta = [];
       if (r.date) meta.push(fmtDate(r.date));
       if (r.size) meta.push(mb(r.size));
-      var btn = '<a class="vbtn" href="' + esc(r.url) + '" rel="noopener" download>تحميل' + DL + '</a>';
+      var btn = (isTop && r.url)
+        ? '<a class="vbtn" href="' + esc(r.url) + '" rel="noopener" download>تحميل' + DL + '</a>'
+        : '<span class="vnone" aria-disabled="true">نسخة سابقة</span>';
       html += '<li class="vrow' + (isTop ? ' is-new' : '') + '">'
         + '<div class="vmain"><span class="vnum">' + esc(r.v) + '</span>'
         + (isTop ? '<span class="vtag">الأحدث</span>' : '')

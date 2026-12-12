@@ -30,7 +30,9 @@
     --paper:#FBFAF7; --line:#E8E4D9; --white:#fff;
   }
   *{box-sizing:border-box}
+  html{scroll-padding-top:76px}
   html,body{margin:0;padding:0}
+  a,button,summary,input,label,[role=link]{touch-action:manipulation}
   body{
     background:var(--paper); color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",Arial,sans-serif;
@@ -291,10 +293,10 @@ gtag('config', 'G-819C407SVN');
             <img class="acard-ico" src="assets/icon.png" alt="أيقونة تطبيق شريعة وقانون" width="68" height="68">
           </a>
           <h3 class="acard-name"><a href="index.html">شريعة وقانون</a></h3>
-          <p class="acard-meta"><span data-app-version>…</span> · <span data-app-size>…</span></p>
+          <p class="acard-meta"><span data-app-version>1.3.8</span> · <span data-app-size>57.28 MB</span></p>
           <p class="acard-count" data-repo="mohammedkandil80-ui/sharia-law" data-prefix="sharia-law-" hidden></p>
           <div class="acard-foot">
-            <a class="acard-dl" data-apk="universal" role="link" aria-disabled="true" rel="noopener">تحميل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg></a>
+            <a class="acard-dl" data-apk="universal" href="https://sharia-law-dl.sharia-law.workers.dev/latest.apk" rel="noopener">تحميل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg></a>
           </div>
         </article>
 
@@ -333,7 +335,7 @@ gtag('config', 'G-819C407SVN');
       <p class="apps-empty" id="appsEmpty" hidden>مفيش تطبيق بالاسم ده. جرّب كلمة تانية أو اختار «الكل».</p>
 
       <p class="apk-mirrors" id="apkMirror">لو التحميل بطيء، جرّب السيرفر الاحتياطي:
-        <a data-apk="mirror-universal" role="link" aria-disabled="true" rel="noopener">تحميل</a>
+        <a data-apk="mirror-universal" href="downloads/sharia-law-1.3.8-universal.apk" rel="noopener">تحميل</a>
       </p>
 
       <div id="reviews" style="margin-top:18px"></div>
@@ -445,7 +447,29 @@ gtag('config', 'G-819C407SVN');
 <script>/*visitor counter, no cookies*/!function(){try{var u="https://sharia-law-stats.sharia-law.workers.dev/hit?p="+encodeURIComponent(location.pathname),f=function(){try{navigator.sendBeacon?navigator.sendBeacon(u):fetch(u,{method:"POST",keepalive:!0,mode:"no-cors"})}catch(e){}};"complete"===document.readyState?f():addEventListener("load",f,{once:!0})}catch(e){}}();</script>
 <script src="assets/firebase-config.js?v=8.0"></script>
 <script type="module" src="assets/account-icon.js?v=1.2"></script>
-<script type="module" src="assets/reviews.js?v=8.4"></script>
+<script>
+/* التقييمات بتتحمّل لما تقرب من الشاشة — عشان الصفحة تفتح خفيفة */
+(function () {
+  var host = document.getElementById("reviews");
+  var done = false;
+  function load() {
+    if (done) return;
+    done = true;
+    var s = document.createElement("script");
+    s.type = "module";
+    s.src = "assets/reviews.js?v=8.4";
+    document.head.appendChild(s);
+  }
+  if (!host || !("IntersectionObserver" in window)) { load(); return; }
+  var io = new IntersectionObserver(function (es) {
+    for (var i = 0; i < es.length; i++) {
+      if (es[i].isIntersecting) { io.disconnect(); load(); return; }
+    }
+  }, { rootMargin: "700px 0px" });
+  io.observe(host);
+  setTimeout(load, 8000);
+})();
+</script>
 <script src="assets/downloads-count.js?v=1.0" defer></script>
 <script>
 /* الشكل ٣: البحث والفلاتر على قايمة التطبيقات + أرقام الكارت من version.json */
@@ -503,9 +527,8 @@ gtag('config', 'G-819C407SVN');
       if (vEl) vEl.textContent = d.versionName;
       var bytes = Number(d.size64 || d.size || 0);
       if (sEl && bytes > 0) sEl.textContent = (bytes / 1048576).toFixed(2) + ' MB';
-      else if (sEl && metaEl) metaEl.hidden = true;
     })
-    .catch(function () { if (metaEl) metaEl.hidden = true; });
+    .catch(function () { /* القيم المكتوبة في الصفحة بتفضل ظاهرة */ });
 })();
 </script>
 <noscript><p style="text-align:center">فعّل JavaScript لاختيار نسخة التطبيق المناسبة.</p></noscript>
