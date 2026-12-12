@@ -12,7 +12,7 @@ const IS_WEBVIEW = /Android/.test(navigator.userAgent) && /;\s*wv\)/.test(naviga
 const STORE_URL = 'https://mkapps-store.pages.dev/store';
 const OPEN_IN_BROWSER = 'mkapps://open-external?url=' + encodeURIComponent(STORE_URL);
 
-const APK_URL = 'https://github.com/mohammedkandil80-ui/sharia-law/releases/download/v1.1-store/mk-apps-store-v1.1.apk';
+const APK_URL = 'https://sharia-law-dl.sharia-law.workers.dev/mk-apps-store-v1.1.apk';
 const DEV_HREF = '#submit';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>

@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta name="description" content="عدد تنزيلات تطبيق شريعة وقانون وتطبيق متجر MK Apps، محسوبة مباشرة من إصدارات جيت هاب.">
+<meta name="description" content="عدد تنزيلات تطبيق شريعة وقانون وتطبيق متجر MK Apps.">
 <meta name="theme-color" content="#0E4535">
 <style>
   :root{
@@ -96,7 +96,7 @@ gtag('config', 'G-819C407SVN');
 
 <main class="wrap">
   <h1>عدد التنزيلات</h1>
-  <p class="sub">أرقام حقيقية من صفحة إصدارات جيت هاب — بتتحدّث مع كل فتح للصفحة.</p>
+  <p class="sub">أرقام التنزيلات بتتحدّث تلقائيًا مع كل فتح للصفحة.</p>
 
   <div class="cards">
     <div class="card">
@@ -111,9 +111,9 @@ gtag('config', 'G-819C407SVN');
     </div>
   </div>
 
-  <p class="note">الأرقام دي من جيت هاب، وفيها تنزيلاتنا وتنزيلات التجربة — مش كلها طلبة.</p>
+  <p class="note">الأرقام دي فيها تنزيلاتنا وتنزيلات التجربة — مش كلها طلبة.</p>
 
-  <div id="state" class="msg load">بنقرأ الأرقام من جيت هاب…</div>
+  <div id="state" class="msg load">بنحمّل الأرقام…</div>
 
   <h2>التنزيلات لكل نسخة</h2>
   <div id="table-host"></div>
@@ -131,9 +131,8 @@ gtag('config', 'G-819C407SVN');
 
 <script>
 (function () {
-  var API = 'https://api.github.com/repos/mohammedkandil80-ui/sharia-law/releases?per_page=100';
-  var APP_PREFIX = 'sharia-law';
-  var STORE_PREFIX = 'mk-apps-store';
+  // الأرقام بتيجي من stats.json اللي بيتولّد من عدّاد التنزيلات.
+  var SRC = 'stats.json';
 
   var state = document.getElementById('state');
   var host = document.getElementById('table-host');
@@ -148,62 +147,31 @@ gtag('config', 'G-819C407SVN');
     state.hidden = false;
   }
   function hideMsg() { state.hidden = true; }
-
-  function classify(name) {
-    if (!/\.apk$/i.test(name)) return null;           // .aab مش تنزيل مستخدم
-    if (name.indexOf(APP_PREFIX) === 0) return 'app';
-    if (name.indexOf(STORE_PREFIX) === 0) return 'store';
-    return null;
+  function zero() {
+    document.getElementById('app-total').innerHTML = '—<span>تنزيل</span>';
+    document.getElementById('store-total').innerHTML = '—<span>تنزيل</span>';
+    document.getElementById('app-hint').textContent = '\u00a0';
+    document.getElementById('store-hint').textContent = '\u00a0';
+    host.innerHTML = '';
   }
 
   function render(data) {
-    var appTotal = 0, storeTotal = 0, rows = [];
-
-    data.forEach(function (rel) {
-      var app = 0, store = 0, files = 0;
-      (rel.assets || []).forEach(function (a) {
-        var kind = classify(a.name || '');
-        if (!kind) return;
-        var dl = Number(a.download_count || 0);
-        if (kind === 'app') app += dl; else store += dl;
-        files++;
-      });
-      appTotal += app; storeTotal += store;
-      if (files) {
-        rows.push({
-          tag: rel.tag_name || '(بدون اسم)',
-          date: (rel.published_at || '').slice(0, 10),
-          app: app, store: store, files: files,
-          url: rel.html_url || ''
-        });
-      }
-    });
+    var appTotal = Number(data.appTotal || 0);
+    var storeTotal = Number(data.storeTotal || 0);
+    var rows = Array.isArray(data.rows) ? data.rows : [];
 
     document.getElementById('app-total').innerHTML = fmt(appTotal) + '<span>تنزيل</span>';
     document.getElementById('store-total').innerHTML = fmt(storeTotal) + '<span>تنزيل</span>';
+    document.getElementById('app-hint').textContent = (data.appFiles || 0) + ' ملف APK على ' + rows.length + ' نسخة';
+    document.getElementById('store-hint').textContent = (data.storeFiles || 0) + ' ملف APK للمتجر';
 
-    var appFiles = 0, storeFiles = 0;
-    data.forEach(function (rel) {
-      (rel.assets || []).forEach(function (a) {
-        var k = classify(a.name || '');
-        if (k === 'app') appFiles++; else if (k === 'store') storeFiles++;
-      });
-    });
-    document.getElementById('app-hint').textContent = appFiles + ' ملف APK على ' + rows.length + ' نسخة';
-    document.getElementById('store-hint').textContent = storeFiles + ' ملف APK للمتجر';
+    if (!rows.length) { host.innerHTML = ''; hideMsg(); return; }
 
-    if (!rows.length) {
-      host.innerHTML = '';
-      setMsg('err', 'مفيش ملفات APK متاحة على جيت هاب دلوقتي.');
-      return;
-    }
-
-    rows.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
     var html = '<table><thead><tr><th>النسخة</th><th>التاريخ</th>' +
                '<th>شريعة وقانون</th><th>المتجر</th></tr></thead><tbody>';
     rows.forEach(function (r) {
       html += '<tr>' +
-        '<td><span class="tag">' + r.tag + '</span></td>' +
+        '<td><span class="tag">' + (r.tag || '—') + '</span></td>' +
         '<td class="who">' + (r.date || '—') + '</td>' +
         '<td class="n">' + (r.app ? fmt(r.app) : '—') + '</td>' +
         '<td class="n">' + (r.store ? fmt(r.store) : '—') + '</td>' +
@@ -215,18 +183,16 @@ gtag('config', 'G-819C407SVN');
   }
 
   function load() {
-    setMsg('load', 'بنقرأ الأرقام من جيت هاب…');
+    setMsg('load', 'بنحمّل الأرقام…');
+    zero();
     var started = Date.now();
-    fetch(API, { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json' } })
+    fetch(SRC, { cache: 'no-store' })
       .then(function (res) {
-        if (res.status === 403 || res.status === 429) {
-          throw new Error('rate');
-        }
+        if (res.status === 404) { throw new Error('pending'); }
         if (!res.ok) throw new Error('http:' + res.status);
         return res.json();
       })
       .then(function (data) {
-        if (!Array.isArray(data)) throw new Error('shape');
         render(data);
         var d = new Date();
         updated.textContent = 'آخر تحديث: ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) +
@@ -234,16 +200,11 @@ gtag('config', 'G-819C407SVN');
       })
       .catch(function (err) {
         var code = String(err && err.message || '');
-        if (code === 'rate') {
-          setMsg('err', 'جيت هاب حدّد عدد الطلبات المسموحة من نفس الشبكة. استنى شوية وجرّب تاني.');
-        } else if (code.indexOf('http:') === 0) {
-          setMsg('err', 'جيت هاب رجّع خطأ (' + code.replace('http:', '') + '). جرّب تحديث الصفحة بعد شوية.');
+        if (code === 'pending') {
+          setMsg('load', 'العدّاد لسه بيتظبّط — الأرقام هتظهر هنا أول ما يتربط بمصدر البيانات.');
         } else {
-          setMsg('err', 'مش قادرين نجيب الأرقام دلوقتي — اتأكد من الإنترنت وجرّب تاني.');
+          setMsg('err', 'مش قادرين نجيب الأرقام دلوقتي — جرّب تحديث الصفحة بعد شوية.');
         }
-        document.getElementById('app-total').innerHTML = '—<span>تنزيل</span>';
-        document.getElementById('store-total').innerHTML = '—<span>تنزيل</span>';
-        host.innerHTML = '';
       });
   }
 
