@@ -149,11 +149,13 @@ gtag('config', 'G-819C407SVN');
     <span><a href="store.html">متجر MK Apps</a></span>
   </div>
 </footer>
+<script>/*visitor counter, no cookies*/!function(){try{var u="https://sharia-law-stats.sharia-law.workers.dev/hit?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||""),f=function(){try{navigator.sendBeacon?navigator.sendBeacon(u):fetch(u,{method:"POST",keepalive:!0,mode:"no-cors"})}catch(e){}};"complete"===document.readyState?f():addEventListener("load",f,{once:!0})}catch(e){}}();</script>
 
 <script>
 (function () {
-  // كل الأرقام بتيجي من عدّاد الوركر — مفيش رقم ثابت مكتوب هنا.
-  var SRC = 'https://sharia-law-dl.sharia-law.workers.dev/stats.json';
+  // التنزيلات من عدّاد الوركر، والزيارات من عدّادنا الخاص (من غير كوكيز).
+  var DL = 'https://sharia-law-dl.sharia-law.workers.dev/stats.json';
+  var AN = 'https://sharia-law-stats.sharia-law.workers.dev/agg?days=30';
 
   var state = document.getElementById('state');
   var updated = document.getElementById('updated');
@@ -179,52 +181,55 @@ gtag('config', 'G-819C407SVN');
     html += '</tbody></table>';
     host.innerHTML = html;
   }
-
-  function renderAnalytics(a) {
-    if (!a) {
-      note.hidden = false;
-      note.textContent = 'إحصائيات الزيارات هتظهر هنا أول ما تتفتح Cloudflare Web Analytics للموقع.';
-      dims.hidden = true;
-      return;
-    }
-    note.hidden = true;
-    dims.hidden = false;
-    document.getElementById('visitors').textContent = fmt(a.visitors);
-    document.getElementById('visits').textContent = fmt(a.visits);
-    document.getElementById('period').textContent = a.period ? '(' + a.period + ')' : '';
-    table(document.getElementById('countries'), a.countries, 'مفيش بيانات بلدان لسه.');
-    table(document.getElementById('devices'), a.devices, 'مفيش بيانات أجهزة لسه.');
-    table(document.getElementById('browsers'), a.browsers, 'مفيش بيانات متصفحات لسه.');
-    table(document.getElementById('referrers'), a.referrers, 'مفيش بيانات مصادر لسه.');
+  function toRows(list) {
+    return (list || []).map(function (x) { return { name: x.name, visits: x.n }; });
   }
 
-  function render(data) {
-    var d = data.downloads || {};
+  function renderDownloads(d) {
     document.getElementById('app-total').innerHTML = fmt(d.app) + '<span>تنزيل</span>';
     document.getElementById('store-total').innerHTML = fmt(d.store) + '<span>تنزيل</span>';
     document.getElementById('app-hint').textContent = 'إجمالي التنزيلات من سيرفر التحميل';
     document.getElementById('store-hint').textContent = 'إجمالي تنزيلات تطبيق المتجر';
-    renderAnalytics(data.analytics);
+  }
+
+  function renderAnalytics(a) {
+    if (!a) {
+      note.hidden = false;
+      note.textContent = 'إحصائيات الزيارات مش متاحة دلوقتي.';
+      dims.hidden = true;
+      return;
+    }
+    note.hidden = false;
+    note.textContent = 'الزوار بيتحسبوا مرة كل يوم للزائر، من غير كوكيز ومن غير تخزين بيانات شخصية.' +
+      (a.dims_since ? ' تفصيل البلدان والأجهزة والمصادر بيتجمع من ' + a.dims_since + '.' : '');
+    dims.hidden = false;
+    document.getElementById('visitors').textContent = fmt(a.visitors);
+    document.getElementById('visits').textContent = fmt(a.visits);
+    document.getElementById('period').textContent = a.days ? '(آخر ' + fmt(a.days) + ' يوم)' : '';
+    table(document.getElementById('countries'), toRows(a.countries), 'بيتجمع من دلوقتي — أول زيارة بتبان هنا فورًا.');
+    table(document.getElementById('devices'), toRows(a.devices), 'بيتجمع من دلوقتي — أول زيارة بتبان هنا فورًا.');
+    table(document.getElementById('browsers'), toRows(a.browsers), 'بيتجمع من دلوقتي — أول زيارة بتبان هنا فورًا.');
+    table(document.getElementById('referrers'), toRows(a.referrers), 'بيتجمع من دلوقتي — أول زيارة بتبان هنا فورًا.');
   }
 
   function load() {
     setMsg('load', 'بنحمّل الأرقام…');
     var started = Date.now();
-    fetch(SRC, { cache: 'no-store' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('http:' + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        render(data);
-        var t = new Date(data.updated || Date.now());
-        updated.textContent = 'آخر تحديث: ' + t.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) +
-          ' · ' + Math.max(1, Math.round((Date.now() - started) / 1000)) + ' ثانية';
-        hideMsg();
-      })
-      .catch(function () {
+    var d1 = fetch(DL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    var d2 = fetch(AN, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    Promise.all([d1, d2]).then(function (res) {
+      var dl = res[0], an = res[1];
+      if (dl && dl.downloads) renderDownloads(dl.downloads);
+      renderAnalytics(an);
+      if (!dl && !an) {
         setMsg('err', 'مش قادرين نجيب الأرقام دلوقتي — جرّب تحديث الصفحة بعد شوية.');
-      });
+      } else {
+        hideMsg();
+      }
+      var t = new Date();
+      updated.textContent = 'آخر تحديث: ' + t.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) +
+        ' · ' + Math.max(1, Math.round((Date.now() - started) / 1000)) + ' ثانية';
+    });
   }
 
   document.getElementById('refresh').addEventListener('click', load);
