@@ -40,28 +40,27 @@ async function boot() {
     '<button id="acct-btn" type="button" aria-label="حسابي" aria-haspopup="true" ' +
       'style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;' +
       'border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff;color:#1f2937;cursor:pointer">' +
-      ICON + '</button>' +
-    '<div id="acct-pop" hidden style="position:fixed;top:0;left:0;z-index:2147483000;width:250px;max-width:calc(100vw - 24px);' +
-      'background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.14);' +
-      'padding:14px;text-align:start;max-height:min(70vh,420px);overflow:auto;box-sizing:border-box"></div>';
+      ICON + '</button>';
 
   const btn = document.getElementById('acct-btn');
-  const pop = document.getElementById('acct-pop');
 
-  function closePop() { pop.hidden = true; }
+  // اللوحة بلوك عادي جوه الصفحة تحت الهيدر: مفيش fixed ولا تموضع بحسابات،
+  // فبتشتغل بنفس الشكل على المتصفح وجوه WebView، وبتزق المحتوى بدل ما تغطيه.
+  const pop = document.createElement('div');
+  pop.id = 'acct-pop';
+  pop.hidden = true;
+  pop.style.display = 'none';
+  pop.setAttribute('role', 'dialog');
+  pop.style.cssText = 'margin:10px 12px 0;background:#fff;border:1px solid rgba(0,0,0,.12);' +
+    'border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.10);padding:14px;text-align:start;' +
+    'box-sizing:border-box;max-width:736px;';
+  const hdr = host.closest('header') || document.querySelector('header');
+  if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(pop, hdr.nextSibling);
+  else host.parentNode.insertBefore(pop, host.nextSibling);
 
-  // اللوحة بتتحط جوه حدود الشاشة: عرضها محسوب من عرض الشاشة، ومحاذية لليمين، وتحت الزرار مش فوق الهيدر
-  function place() {
-    const r = btn.getBoundingClientRect();
-    const hd = document.querySelector('header');
-    const hb = hd ? hd.getBoundingClientRect().bottom : 0;
-    const w = Math.min(260, window.innerWidth - 24);
-    pop.style.width = w + 'px';
-    pop.style.top = Math.max(8, Math.min(Math.max(r.bottom + 8, hb + 8), window.innerHeight - 96)) + 'px';
-    let left = Math.min(r.right, window.innerWidth - 12) - w;
-    if (left < 12) left = window.innerWidth - 12 - w;
-    pop.style.left = Math.max(12, left) + 'px';
-  }
+  // الإخفاء بـdisplay كمان، مش بـhidden بس: كده اللوحة مستحيل تبان فاضية قبل ما يتحط فيها المحتوى
+  function closePop() { pop.hidden = true; pop.style.display = 'none'; }
+
 
   function render(user) {
     if (!user && IS_WEBVIEW) {
@@ -110,7 +109,7 @@ async function boot() {
   btn.onclick = async (ev) => {
     ev.stopPropagation();
     if (IS_WEBVIEW) {
-      if (pop.hidden) { render(auth.currentUser); place(); pop.hidden = false; } else { closePop(); }
+      if (pop.hidden) { render(auth.currentUser); pop.hidden = false; pop.style.display = 'block'; pop.scrollIntoView({ block: 'nearest' }); } else { closePop(); }
       return;
     }
     if (!auth.currentUser) {
@@ -120,11 +119,11 @@ async function boot() {
       } catch (e) { /* المستخدم قفل النافذة أو المتصفح منعها */ }
       return;
     }
-    if (pop.hidden) { render(auth.currentUser); place(); pop.hidden = false; } else { closePop(); }
+    if (pop.hidden) { render(auth.currentUser); pop.hidden = false; pop.style.display = 'block'; pop.scrollIntoView({ block: 'nearest' }); } else { closePop(); }
   };
 
-  document.addEventListener('click', (e) => { if (!host.contains(e.target)) closePop(); });
-  window.addEventListener('resize', () => { if (!pop.hidden) place(); });
+  // اللوحة بقت برّه host، فالقفل لازم يشوف الاتنين: الضغط جوّه اللوحة مايقفلهاش
+  document.addEventListener('click', (e) => { if (!host.contains(e.target) && !pop.contains(e.target)) closePop(); });
 
   authMod.onAuthStateChanged(auth, (user) => { render(user); if (pop.hidden === false) pop.hidden = false; });
 }
