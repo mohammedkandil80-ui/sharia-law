@@ -9,7 +9,7 @@ const SDK = new URL('./fb', import.meta.url).href;
 // جوجل بترفض تسجيل الدخول جوه WebView (disallowed_useragent)،
 // فجوه تطبيق المتجر بنفتح صفحة المتجر في المتصفح بدل ما نحاول ندخل جوه التطبيق.
 const IS_WEBVIEW = /Android/.test(navigator.userAgent) && /;\s*wv\)/.test(navigator.userAgent);
-const STORE_URL = 'https://mohammedkandil80-ui.github.io/sharia-law/store.html';
+const STORE_URL = 'https://mkapps-store.pages.dev/store';
 const OPEN_IN_BROWSER = 'mkapps://open-external?url=' + encodeURIComponent(STORE_URL);
 
 const APK_URL = 'https://github.com/mohammedkandil80-ui/sharia-law/releases/download/v1.1-store/mk-apps-store-v1.1.apk';
@@ -41,14 +41,27 @@ async function boot() {
       'style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;' +
       'border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff;color:#1f2937;cursor:pointer">' +
       ICON + '</button>' +
-    '<div id="acct-pop" hidden style="position:absolute;inset-inline-end:0;top:46px;z-index:60;width:250px;' +
+    '<div id="acct-pop" hidden style="position:fixed;top:0;left:0;z-index:2147483000;width:250px;max-width:calc(100vw - 24px);' +
       'background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.14);' +
-      'padding:14px;text-align:start"></div>';
+      'padding:14px;text-align:start;max-height:min(70vh,420px);overflow:auto;box-sizing:border-box"></div>';
 
   const btn = document.getElementById('acct-btn');
   const pop = document.getElementById('acct-pop');
 
   function closePop() { pop.hidden = true; }
+
+  // اللوحة بتتحط جوه حدود الشاشة: عرضها محسوب من عرض الشاشة، ومحاذية لليمين، وتحت الزرار مش فوق الهيدر
+  function place() {
+    const r = btn.getBoundingClientRect();
+    const hd = document.querySelector('header');
+    const hb = hd ? hd.getBoundingClientRect().bottom : 0;
+    const w = Math.min(260, window.innerWidth - 24);
+    pop.style.width = w + 'px';
+    pop.style.top = Math.max(8, Math.min(Math.max(r.bottom + 8, hb + 8), window.innerHeight - 96)) + 'px';
+    let left = Math.min(r.right, window.innerWidth - 12) - w;
+    if (left < 12) left = window.innerWidth - 12 - w;
+    pop.style.left = Math.max(12, left) + 'px';
+  }
 
   function render(user) {
     if (!user && IS_WEBVIEW) {
@@ -80,8 +93,8 @@ async function boot() {
 
     const name = (user.displayName || (user.email || '').split('@')[0] || 'حسابي').trim();
     pop.innerHTML =
-      '<div style="font-size:14px;font-weight:700;color:#111827">' + esc(name) + '</div>' +
-      '<div style="font-size:12.5px;color:#6b7280;margin-top:2px;word-break:break-all">' + esc(user.email || '') + '</div>' +
+      '<div style="font-size:14px;font-weight:700;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext" title="' + esc(name) + '">' + esc(name) + '</div>' +
+      '<div style="font-size:12.5px;color:#6b7280;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext" title="' + esc(user.email || '') + '">' + esc(user.email || '') + '</div>' +
       '<div style="height:1px;background:#f1f1f1;margin:10px 0"></div>' +
       '<a href="' + DEV_HREF + '" id="acct-dev" style="display:block;padding:9px 10px;border-radius:10px;' +
         'font-size:13px;color:#111827;text-decoration:none;background:#f8f7f2">منصة المطور</a>' +
@@ -96,7 +109,10 @@ async function boot() {
 
   btn.onclick = async (ev) => {
     ev.stopPropagation();
-    if (IS_WEBVIEW) { render(auth.currentUser); pop.hidden = !pop.hidden; return; }
+    if (IS_WEBVIEW) {
+      if (pop.hidden) { render(auth.currentUser); place(); pop.hidden = false; } else { closePop(); }
+      return;
+    }
     if (!auth.currentUser) {
       try {
         const provider = new authMod.GoogleAuthProvider();
@@ -104,10 +120,11 @@ async function boot() {
       } catch (e) { /* المستخدم قفل النافذة أو المتصفح منعها */ }
       return;
     }
-    if (pop.hidden) { render(auth.currentUser); pop.hidden = false; } else { closePop(); }
+    if (pop.hidden) { render(auth.currentUser); place(); pop.hidden = false; } else { closePop(); }
   };
 
   document.addEventListener('click', (e) => { if (!host.contains(e.target)) closePop(); });
+  window.addEventListener('resize', () => { if (!pop.hidden) place(); });
 
   authMod.onAuthStateChanged(auth, (user) => { render(user); if (pop.hidden === false) pop.hidden = false; });
 }

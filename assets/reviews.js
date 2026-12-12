@@ -114,7 +114,7 @@ async function boot() {
             'التقييم محتاج تسجيل دخول، وجوجل مش بتسمح بالدخول جوه التطبيق. افتح المتجر في المتصفح وقيّم من هناك.' +
           '</p>' +
           '<a href="mkapps://open-external?url=' +
-            encodeURIComponent('https://mohammedkandil80-ui.github.io/sharia-law/store.html') +
+            encodeURIComponent('https://mkapps-store.pages.dev/store') +
             '" style="display:inline-block;margin-top:8px;padding:8px 14px;border-radius:10px;' +
             'font-size:13px;color:#111827;text-decoration:none;background:#f6f2e6">افتح المتجر في المتصفح</a>';
         return;

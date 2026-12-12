@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /downloads/
 
-Sitemap: https://mohammedkandil80-ui.github.io/sharia-law/sitemap.xml
+Sitemap: https://mkapps-store.pages.dev/sitemap.xml

@@ -8,11 +8,11 @@
 - الاسم: MK Apps — متجر تطبيقات تعليمية عربية.
 - التطبيق الأول: «شريعة وقانون» (Sharia & Law).
 - إعداد: محمد قنديل. Author: Mohammed Kandil.
-- الموقع: https://mohammedkandil80-ui.github.io/sharia-law/
-- المتجر: https://mohammedkandil80-ui.github.io/sharia-law/store.html
-- من نحن: https://mohammedkandil80-ui.github.io/sharia-law/about.html
-- أسئلة شائعة: https://mohammedkandil80-ui.github.io/sharia-law/faq.html
-- سياسة الخصوصية: https://mohammedkandil80-ui.github.io/sharia-law/privacy.html
+- الموقع: https://mkapps-store.pages.dev/app
+- المتجر: https://mkapps-store.pages.dev/store
+- من نحن: https://mkapps-store.pages.dev/about
+- أسئلة شائعة: https://mkapps-store.pages.dev/faq
+- سياسة الخصوصية: https://mkapps-store.pages.dev/privacy
 
 ## شريعة وقانون | The app
 
@@ -25,7 +25,7 @@
 
 ## التحميل | Download
 
-- صفحة التطبيق: https://mohammedkandil80-ui.github.io/sharia-law/
+- صفحة التطبيق: https://mkapps-store.pages.dev/app
 - ملف التطبيق (APK): https://github.com/mohammedkandil80-ui/sharia-law/releases/latest/download/sharia-law.apk
 - الإصدار الحالي: 1.2.2 (versionCode 5) — إصدار المتجر v7.6 — الحجم حوالي 35 ميجا — أندرويد 6.0 أو أحدث.
 - اسم الحزمة: com.shariaandlaw.sharia_law
