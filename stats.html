@@ -67,6 +67,15 @@
   footer{margin-top:34px;padding:18px 0 26px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:14px}
   footer .row{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
   .upd{font-size:13px;color:var(--ink-soft);margin-top:10px}
+  .gate-form{margin:18px 0 0;max-width:420px}
+  .gate-label{display:block;font-size:15px;color:var(--ink-soft);margin:0 0 8px}
+  .gate-input{
+    width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--white);color:var(--ink);font-size:17px;font-family:inherit;
+    -webkit-appearance:none;appearance:none;
+  }
+  .gate-input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .gate-form .btn{width:100%;margin-top:12px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-819C407SVN"></script>
@@ -89,8 +98,13 @@ gtag('config', 'G-819C407SVN');
 <main class="wrap">
   <div id="gate" hidden>
     <h1>مش متاح</h1>
-    <p class="sub">الصفحة دي خاصة بإدارة المتجر.</p>
-    <p class="note">لو معاك اللينك الخاص، افتحه زي ما هو.</p>
+    <p class="sub">الصفحة دي خاصة بإدارة المتجر. اكتب المفتاح عشان تفتح.</p>
+    <form id="gate-form" class="gate-form" autocomplete="off">
+      <label class="gate-label" for="gate-key">المفتاح</label>
+      <input id="gate-key" class="gate-input" type="password" name="k" placeholder="الصق المفتاح هنا" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button class="btn" type="submit" id="gate-btn">دخول</button>
+    </form>
+    <p id="gate-msg" class="msg err" hidden></p>
   </div>
   <div id="content" hidden>
   <h1>إحصائيات المتجر</h1>
@@ -177,14 +191,36 @@ gtag('config', 'G-819C407SVN');
     try { KEY = localStorage.getItem(STORE_KEY) || ''; } catch (e) { KEY = ''; }
   }
 
-  function deny() {
+  var gateMsg = document.getElementById('gate-msg');
+  var gateInput = document.getElementById('gate-key');
+  var gateForm = document.getElementById('gate-form');
+
+  function deny(message) {
     try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    KEY = '';
     content.hidden = true;
     gate.hidden = false;
+    if (message) { gateMsg.textContent = message; gateMsg.hidden = false; }
+    else { gateMsg.hidden = true; gateMsg.textContent = ''; }
   }
+  function open() {
+    gate.hidden = true;
+    content.hidden = false;
+    gateMsg.hidden = true;
+  }
+  gateForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = (gateInput.value || '').trim();
+    if (!v) { gateMsg.textContent = 'اكتب المفتاح الأول.'; gateMsg.hidden = false; return; }
+    KEY = v;
+    try { localStorage.setItem(STORE_KEY, KEY); } catch (e) {}
+    gateInput.value = '';
+    open();
+    load();
+  });
+
   if (!KEY) { deny(); return; }
-  gate.hidden = true;
-  content.hidden = false;
+  open();
 
   function fmt(n) {
     try { return Number(n || 0).toLocaleString('ar-EG'); } catch (e) { return String(n || 0); }
@@ -235,7 +271,7 @@ gtag('config', 'G-819C407SVN');
     var sep = AN.indexOf('?') === -1 ? '?' : '&';
     fetch(AN + sep + 'k=' + encodeURIComponent(KEY), { cache: 'no-store' })
       .then(function (res) {
-        if (res.status === 403) { deny(); throw new Error('forbidden'); }
+        if (res.status === 403) { deny('المفتاح غلط. جرّب تاني.'); throw new Error('forbidden'); }
         if (!res.ok) throw new Error('http:' + res.status);
         return res.json();
       })
