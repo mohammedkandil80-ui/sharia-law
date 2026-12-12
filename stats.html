@@ -325,7 +325,7 @@ gtag('config', 'G-819C407SVN');
       return;
     }
     // الأرقام بتيجي من /api/stats على نفس الدومين: السيرفر بيقرأ الكوكي بنفسه
-    var url = API + (KEY ? '&k=' + encodeURIComponent(KEY) : '');
+    var url = AN + (KEY ? '&k=' + encodeURIComponent(KEY) : '');
     fetch(url, { cache: 'no-store', credentials: 'same-origin' })
       .then(function (res) {
         if (res.status === 404 || res.status === 405 || res.status === 501) {
