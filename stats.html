@@ -95,8 +95,8 @@ gtag('config', 'G-819C407SVN');
 </header>
 
 <main class="wrap">
-  <h1>عدد التنزيلات</h1>
-  <p class="sub">أرقام التنزيلات بتتحدّث تلقائيًا مع كل فتح للصفحة.</p>
+  <h1>إحصائيات المتجر</h1>
+  <p class="sub">أرقام حقيقية بتتحدّث مع كل فتح للصفحة.</p>
 
   <div class="cards">
     <div class="card">
@@ -111,12 +111,33 @@ gtag('config', 'G-819C407SVN');
     </div>
   </div>
 
-  <p class="note">الأرقام دي فيها تنزيلاتنا وتنزيلات التجربة — مش كلها طلبة.</p>
-
   <div id="state" class="msg load">بنحمّل الأرقام…</div>
 
-  <h2>التنزيلات لكل نسخة</h2>
-  <div id="table-host"></div>
+  <h2>زيارات الموقع <span class="who" id="period"></span></h2>
+
+  <div class="cards">
+    <div class="card">
+      <p class="label">الزوار</p>
+      <div class="num" id="visitors">—</div>
+    </div>
+    <div class="card">
+      <p class="label">الزيارات</p>
+      <div class="num" id="visits">—</div>
+    </div>
+  </div>
+
+  <div id="analytics-note" class="note" hidden></div>
+
+  <div id="dims">
+    <h2>البلدان</h2>
+    <div id="countries"></div>
+    <h2>أنواع الأجهزة</h2>
+    <div id="devices"></div>
+    <h2>المتصفحات</h2>
+    <div id="browsers"></div>
+    <h2>مصادر الزيارة</h2>
+    <div id="referrers"></div>
+  </div>
 
   <button class="btn" id="refresh" type="button">حدّث الأرقام</button>
   <div class="upd" id="updated"></div>
@@ -131,15 +152,16 @@ gtag('config', 'G-819C407SVN');
 
 <script>
 (function () {
-  // الأرقام بتيجي من stats.json اللي بيتولّد من عدّاد التنزيلات.
-  var SRC = 'stats.json';
+  // كل الأرقام بتيجي من عدّاد الوركر — مفيش رقم ثابت مكتوب هنا.
+  var SRC = 'https://sharia-law-dl.sharia-law.workers.dev/stats.json';
 
   var state = document.getElementById('state');
-  var host = document.getElementById('table-host');
   var updated = document.getElementById('updated');
+  var note = document.getElementById('analytics-note');
+  var dims = document.getElementById('dims');
 
   function fmt(n) {
-    try { return Number(n).toLocaleString('ar-EG'); } catch (e) { return String(n); }
+    try { return Number(n || 0).toLocaleString('ar-EG'); } catch (e) { return String(n || 0); }
   }
   function setMsg(kind, text) {
     state.className = 'msg ' + kind;
@@ -147,64 +169,61 @@ gtag('config', 'G-819C407SVN');
     state.hidden = false;
   }
   function hideMsg() { state.hidden = true; }
-  function zero() {
-    document.getElementById('app-total').innerHTML = '—<span>تنزيل</span>';
-    document.getElementById('store-total').innerHTML = '—<span>تنزيل</span>';
-    document.getElementById('app-hint').textContent = '\u00a0';
-    document.getElementById('store-hint').textContent = '\u00a0';
-    host.innerHTML = '';
-  }
 
-  function render(data) {
-    var appTotal = Number(data.appTotal || 0);
-    var storeTotal = Number(data.storeTotal || 0);
-    var rows = Array.isArray(data.rows) ? data.rows : [];
-
-    document.getElementById('app-total').innerHTML = fmt(appTotal) + '<span>تنزيل</span>';
-    document.getElementById('store-total').innerHTML = fmt(storeTotal) + '<span>تنزيل</span>';
-    document.getElementById('app-hint').textContent = (data.appFiles || 0) + ' ملف APK على ' + rows.length + ' نسخة';
-    document.getElementById('store-hint').textContent = (data.storeFiles || 0) + ' ملف APK للمتجر';
-
-    if (!rows.length) { host.innerHTML = ''; hideMsg(); return; }
-
-    var html = '<table><thead><tr><th>النسخة</th><th>التاريخ</th>' +
-               '<th>شريعة وقانون</th><th>المتجر</th></tr></thead><tbody>';
+  function table(host, rows, emptyText) {
+    if (!rows || !rows.length) { host.innerHTML = '<p class="who">' + emptyText + '</p>'; return; }
+    var html = '<table><thead><tr><th>&nbsp;</th><th>زيارات</th></tr></thead><tbody>';
     rows.forEach(function (r) {
-      html += '<tr>' +
-        '<td><span class="tag">' + (r.tag || '—') + '</span></td>' +
-        '<td class="who">' + (r.date || '—') + '</td>' +
-        '<td class="n">' + (r.app ? fmt(r.app) : '—') + '</td>' +
-        '<td class="n">' + (r.store ? fmt(r.store) : '—') + '</td>' +
-      '</tr>';
+      html += '<tr><td>' + r.name + '</td><td class="n">' + fmt(r.visits) + '</td></tr>';
     });
     html += '</tbody></table>';
     host.innerHTML = html;
-    hideMsg();
+  }
+
+  function renderAnalytics(a) {
+    if (!a) {
+      note.hidden = false;
+      note.textContent = 'إحصائيات الزيارات هتظهر هنا أول ما تتفتح Cloudflare Web Analytics للموقع.';
+      dims.hidden = true;
+      return;
+    }
+    note.hidden = true;
+    dims.hidden = false;
+    document.getElementById('visitors').textContent = fmt(a.visitors);
+    document.getElementById('visits').textContent = fmt(a.visits);
+    document.getElementById('period').textContent = a.period ? '(' + a.period + ')' : '';
+    table(document.getElementById('countries'), a.countries, 'مفيش بيانات بلدان لسه.');
+    table(document.getElementById('devices'), a.devices, 'مفيش بيانات أجهزة لسه.');
+    table(document.getElementById('browsers'), a.browsers, 'مفيش بيانات متصفحات لسه.');
+    table(document.getElementById('referrers'), a.referrers, 'مفيش بيانات مصادر لسه.');
+  }
+
+  function render(data) {
+    var d = data.downloads || {};
+    document.getElementById('app-total').innerHTML = fmt(d.app) + '<span>تنزيل</span>';
+    document.getElementById('store-total').innerHTML = fmt(d.store) + '<span>تنزيل</span>';
+    document.getElementById('app-hint').textContent = 'إجمالي التنزيلات من سيرفر التحميل';
+    document.getElementById('store-hint').textContent = 'إجمالي تنزيلات تطبيق المتجر';
+    renderAnalytics(data.analytics);
   }
 
   function load() {
     setMsg('load', 'بنحمّل الأرقام…');
-    zero();
     var started = Date.now();
     fetch(SRC, { cache: 'no-store' })
       .then(function (res) {
-        if (res.status === 404) { throw new Error('pending'); }
         if (!res.ok) throw new Error('http:' + res.status);
         return res.json();
       })
       .then(function (data) {
         render(data);
-        var d = new Date();
-        updated.textContent = 'آخر تحديث: ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) +
+        var t = new Date(data.updated || Date.now());
+        updated.textContent = 'آخر تحديث: ' + t.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) +
           ' · ' + Math.max(1, Math.round((Date.now() - started) / 1000)) + ' ثانية';
+        hideMsg();
       })
-      .catch(function (err) {
-        var code = String(err && err.message || '');
-        if (code === 'pending') {
-          setMsg('load', 'العدّاد لسه بيتظبّط — الأرقام هتظهر هنا أول ما يتربط بمصدر البيانات.');
-        } else {
-          setMsg('err', 'مش قادرين نجيب الأرقام دلوقتي — جرّب تحديث الصفحة بعد شوية.');
-        }
+      .catch(function () {
+        setMsg('err', 'مش قادرين نجيب الأرقام دلوقتي — جرّب تحديث الصفحة بعد شوية.');
       });
   }
 
