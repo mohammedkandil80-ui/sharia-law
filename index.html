@@ -396,7 +396,7 @@ gtag('config', 'G-819C407SVN');
 <footer>
   <div class="wrap row">
     <span>شريعة وقانون — إعداد محمد قنديل</span>
-    <span><a href="store.html">متجر MK Apps</a> · <a href="privacy.html">سياسة الخصوصية</a></span>
+    <span><a href="store.html">متجر MK Apps</a> · <a href="privacy.html">سياسة الخصوصية</a><span id="stats-link-host"></span></span>
   </div>
 </footer>
 
@@ -504,5 +504,6 @@ gtag('config', 'G-819C407SVN');
     .catch(function () { /* القايمة بتفضل زي ما هي من FILES */ });
 })();
 </script>
+<script>/* لينك الإحصائيات بيظهر بس لو المفتاح متخزن على الجهاز */!function(){try{if(!localStorage.getItem("mk_stats_key"))return;var h=document.getElementById("stats-link-host");if(!h||h.getAttribute("data-done"))return;var s=document.createElement("span");s.textContent=" · ";var a=document.createElement("a");a.href="stats.html";a.textContent="إحصائيات المتجر";h.setAttribute("data-done","1");h.appendChild(s);h.appendChild(a);}catch(e){}}();</script>
 </body>
 </html>
