@@ -100,7 +100,10 @@ gtag('config', 'G-819C407SVN');
 <main class="wrap">
   <div id="gate" hidden>
     <h1>مش متاح</h1>
-    <p class="sub">الصفحة دي خاصة بإدارة المتجر. اكتب المفتاح عشان تفتح.</p>
+    <p class="sub">الصفحة دي خاصة بإدارة المتجر. ادخل بحساب الإدارة عشان تفتح.</p>
+    <button id="google-btn" class="btn btn-gold" type="button" style="margin-bottom:14px">ادخل بحساب Google</button>
+    <p class="hint" style="margin:-6px 0 14px">الحساب المسموح: mohammedkandil80@gmail.com</p>
+    <p class="gate-sep" style="margin:0 0 12px;font-size:13px;color:#6b7280">أو بالمفتاح القديم:</p>
     <form id="gate-form" class="gate-form" autocomplete="off">
       <label class="gate-label" for="gate-key">المفتاح</label>
       <input id="gate-key" class="gate-input" type="password" name="k" placeholder="الصق المفتاح هنا" autocomplete="off" autocapitalize="off" spellcheck="false" required>
@@ -250,6 +253,7 @@ gtag('config', 'G-819C407SVN');
     load();
   });
 
+  window.MK_statsLoad = function () { open(); load(); };
   if (!KEY) { deny(); return; }
   open();
 
@@ -299,6 +303,27 @@ gtag('config', 'G-819C407SVN');
   function load() {
     setMsg('load', 'بنحمّل الأرقام…');
     var started = Date.now();
+    // داخل بحساب جوجل المسموح: بنبعت الـID token للوركر مباشرة
+    if (window.MK_STATS_TOKEN) {
+      fetch(AN, { cache: 'no-store', headers: { authorization: 'Bearer ' + window.MK_STATS_TOKEN } })
+        .then(function (res) {
+          if (res.status === 403) { deny('الحساب ده مش مسموح.'); throw new Error('forbidden'); }
+          if (!res.ok) throw new Error('http:' + res.status);
+          return res.json();
+        })
+        .then(function (a) {
+          render(a);
+          hideMsg();
+          var t = new Date();
+          updated.textContent = 'آخر تحديث: ' + t.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) +
+            ' · ' + Math.max(1, Math.round((Date.now() - started) / 1000)) + ' ثانية';
+        })
+        .catch(function (err) {
+          if (String(err && err.message) === 'forbidden') return;
+          setMsg('err', 'مش قادرين نجيب الأرقام دلوقتي — جرّب تحديث الصفحة بعد شوية.');
+        });
+      return;
+    }
     // الأرقام بتيجي من /api/stats على نفس الدومين: السيرفر بيقرأ الكوكي بنفسه
     var url = API + (KEY ? '&k=' + encodeURIComponent(KEY) : '');
     fetch(url, { cache: 'no-store', credentials: 'same-origin' })
@@ -347,6 +372,45 @@ gtag('config', 'G-819C407SVN');
   });
 
   load();
+})();
+</script>
+<script src="assets/firebase-config.js?v=8.0"></script>
+<script type="module">
+/* دخول بحساب Google المسموح فقط — بياخد ID token من Firebase وبيبعته للوركر */
+(function () {
+  var CFG = window.MK_FIREBASE_CONFIG;
+  var SDK = new URL('assets/fb/', document.baseURI).href;
+  var btn = document.getElementById('google-btn');
+  var msg = document.getElementById('gate-msg');
+  function say(t) { if (msg) { msg.textContent = t; msg.hidden = !t; } }
+  if (!CFG || !btn) return;
+  Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js')]).then(function (mods) {
+    var appMod = mods[0], authMod = mods[1];
+    var app = appMod.initializeApp(CFG);
+    var auth = authMod.getAuth(app);
+    authMod.onAuthStateChanged(auth, function (user) {
+      if (!user) return;
+      var email = String(user.email || '').toLowerCase();
+      if (email !== 'mohammedkandil80@gmail.com') {
+        say('الحساب ده مش مسموح. ادخل بحساب الإدارة.');
+        authMod.signOut(auth);
+        return;
+      }
+      user.getIdToken(true).then(function (t) {
+        window.MK_STATS_TOKEN = t;
+        if (typeof window.MK_statsLoad === 'function') window.MK_statsLoad();
+      });
+    });
+    btn.addEventListener('click', function () {
+      try {
+        var provider = new authMod.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        authMod.signInWithPopup(auth, provider).catch(function () {
+          say('مش قادرين نفتح تسجيل الدخول — جرّب متصفح تاني.');
+        });
+      } catch (e) { say('مش قادرين نفتح تسجيل الدخول — جرّب متصفح تاني.'); }
+    });
+  }).catch(function () {});
 })();
 </script>
 </body>
