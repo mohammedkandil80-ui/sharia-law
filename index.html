@@ -425,14 +425,14 @@ gtag('config', 'G-819C407SVN');
 <script>
 /* قايمة الإصدارات — القاعدة كلها هنا، مفيش صفوف مكتوبة بالإيد:
    ١) أقدم إصدار يتعرض هو 1.3.7، وأي إصدار أقدم منه مبيتعرضش خالص.
-   ٢) زرار التحميل بيظهر على الأحدث بس؛ أي إصدار أقدم بيتعرض من غير لينك تحميل.
+   ٢) كل إصدار له لينك تحميل، والأحدث بس هو اللي بيتعلّم «الأحدث».
    ٣) الترتيب من الأحدث للأقدم، والأحدث بيتعلّم «الأحدث».
    ٤) أحدث إصدار بييجي من downloads/app/version.json، فأي نسخة جديدة تتضاف لوحدها. */
 (function () {
   var MIN = '1.3.7';
   var FILES = [
     { v: '1.3.8', date: '2026-12-11', size: 60067134, url: 'https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.8-universal.apk' },
-    { v: '1.3.7', date: '2026-12-11', size: 60071230 }
+    { v: '1.3.7', date: '2026-12-11', size: 60071230, url: 'https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.7-universal.apk' }
   ];
   var ul = document.getElementById('vlist');
   if (!ul) return;
@@ -474,7 +474,7 @@ gtag('config', 'G-819C407SVN');
       var meta = [];
       if (r.date) meta.push(fmtDate(r.date));
       if (r.size) meta.push(mb(r.size));
-      var btn = (isTop && r.url)
+      var btn = r.url
         ? '<a class="vbtn" href="' + esc(r.url) + '" rel="noopener" download>تحميل' + DL + '</a>'
         : '<span class="vnone" aria-disabled="true">نسخة سابقة</span>';
       html += '<li class="vrow' + (isTop ? ' is-new' : '') + '">'
