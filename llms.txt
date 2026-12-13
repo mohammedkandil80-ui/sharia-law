@@ -18,11 +18,23 @@
 ## شريعة وقانون | The app
 
 - تطبيق مجاني بالكامل: بدون إعلانات، وبدون اشتراك، وبدون نسخة مدفوعة.
-  Completely free: no ads, no subscription, no paid tier.
+ Completely free: no ads, no subscription, no paid tier.
 - لطلاب الشريعة والقانون: مواد دراسية منظمة حسب الفرقة والترم، وقسم «التأهيل» فيه حالات قانونية من القانون المصري وأحكام محكمة النقض، وأسئلة فقهية من كتب الفقهاء، ومساعد ذكي، وامتحانات وملخصات، وألعاب تعليمية، ومجتمع طلابي (اكتشف) فيه بروفايل ومتابعة ورسايل خاصة وملفات تتبعت جوه المحادثات، وفيديو شرح لكل مادة.
 - الفقه بالمذاهب: شافعي، مالكي، حنفي، وأصول الفقه بمساريه.
 - التطبيق وسيلة مساعدة على المذاكرة، وليس بديلاً عن المحاضرات أو الكتب، ولا يُعد استشارة قانونية أو فتوى.
-  The app is a study aid. It does not replace lectures or textbooks, and it is not legal advice or a fatwa.
+ The app is a study aid. It does not replace lectures or textbooks, and it is not legal advice or a fatwa.
+
+## صفحات المحتوى | Content pages
+
+- ملخصات مواد كلية الشريعة والقانون: https://mkapps-store.pages.dev/summaries
+  الملخصات على مستوى المادة، معمولة من الكتاب الرسمي، ومعاها قايمة المواد اللي عليها محتوى دلوقتي بالفرقة.
+  Summaries per subject, made from the official textbook, with the current list of subjects that have content, grouped by year.
+- امتحانات مواد كلية الشريعة والقانون: https://mkapps-store.pages.dev/exams
+  امتحانات السنين اللي فاتت ونماذج امتحانات وقسم «التأهيل» للحالات والأسئلة، وقايمة المواد.
+  Past exams, exam models and practice cases per subject, plus the subject list.
+- كتب ومذكرات كلية الشريعة والقانون: https://mkapps-store.pages.dev/books
+  الكتاب الرسمي لكل مادة، والمذكرات، وملفات الخرائط، وروابط شرح المادة.
+  Official textbook, notes, mind-map files and video links per subject.
 
 ## التحميل | Download
 
@@ -33,8 +45,8 @@
 ## ملاحظات | Notes
 
 - التطبيق غير منشور على Google Play؛ التحميل يتم من الموقع مباشرة كملف APK.
-  The app is not distributed on Google Play; the APK is downloaded directly from this site.
+ The app is not distributed on Google Play; the APK is downloaded directly from this site.
 - لا يوجد في التطبيق أي إعلانات ولا أدوات تتبع إعلاني، ولا تُستخدم بيانات المستخدم لأغراض إعلانية.
-  The app has no ads and no advertising trackers, and user data is not used for advertising.
+ The app has no ads and no advertising trackers, and user data is not used for advertising.
 - المتجر مفتوح لمطوّري التطبيقات التعليمية العربية لتقديم تطبيقاتهم للمراجعة، والنشر بعد المراجعة فقط.
-  The store accepts submissions from Arabic educational app developers; publishing happens only after review.
+ The store accepts submissions from Arabic educational app developers; publishing happens only after review.
