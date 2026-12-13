@@ -1,0 +1,202 @@
+{
+ "version": 8,
+ "generatedAt": "2026-12-13T12:21:56Z",
+ "banks": [
+  {
+   "subjectId": "default_law_1_1",
+   "madhhab": "hanafi",
+   "path": "banks/fiqhhanafi_questions.json",
+   "sha256": "8868aee504ef8cd17e71c66ed36294bbb1548ee79d65a562f997c64600f901a9",
+   "count": 151
+  },
+  {
+   "subjectId": "default_law_1_1",
+   "madhhab": "shafii",
+   "path": "banks/fiqh_questions.json",
+   "sha256": "5b3f780e071294885edc195c118920e4ab51b2fbae06db4d7ea197438925dc3f",
+   "count": 153
+  },
+  {
+   "subjectId": "default_law_1_2",
+   "madhhab": "",
+   "path": "banks/madkhal_questions_v2.json",
+   "sha256": "1ee1dbc3b991217008a23b5d2add551af87c25ba0b901c53a64883afc4f5e054",
+   "count": 1331
+  },
+  {
+   "subjectId": "default_law_1_4",
+   "madhhab": "",
+   "path": "banks/ejram.json",
+   "sha256": "059fe945471dd4ec16f11916c70d058bfa0cb81c5cf2c62431a3544e503b9e76",
+   "count": 169
+  },
+  {
+   "subjectId": "default_law_1_5",
+   "madhhab": "",
+   "path": "banks/nuzum_questions.json",
+   "sha256": "d5d7bdd5920f87078eac7087bd156db286f5cad3871ff3c24bcf14353750eb18",
+   "count": 153
+  },
+  {
+   "subjectId": "default_law_1_6",
+   "madhhab": "",
+   "path": "banks/usul_hanafi.json",
+   "sha256": "4204ed5e8f95064586bd3f3feb070adb5de7711a5563bd70c517d2ef988d5290",
+   "count": 163
+  },
+  {
+   "subjectId": "default_law_1_9",
+   "madhhab": "",
+   "path": "banks/qadaya_questions.json",
+   "sha256": "17dc17e9180095f64b05db483aa9a8ba826be286c6d16280282983d96f2da37b",
+   "count": 160
+  },
+  {
+   "subjectId": "default_law_2_1",
+   "madhhab": "",
+   "path": "banks/qutuf_questions.json",
+   "sha256": "b11b71f5b3200af85f1964a542c8dca08b7fd6373db3acf2fa7138e07da1baba",
+   "count": 156
+  },
+  {
+   "subjectId": "default_law_2_12",
+   "madhhab": "",
+   "path": "banks/muamalat_law_questions.json",
+   "sha256": "8e7bac2ed0d776c4c433fe09b926e582b95e07d4505c15cd2be2090ca6dc9afe",
+   "count": 167
+  },
+  {
+   "subjectId": "default_law_2_3",
+   "madhhab": "",
+   "path": "banks/masadir_questions.json",
+   "sha256": "9a5ad3bbbea33022749de3508b1bffa980ef5d0e5a1e6428496942a36a9f967e",
+   "count": 158
+  },
+  {
+   "subjectId": "default_law_2_6",
+   "madhhab": "hanafi",
+   "path": "banks/usul26h_questions.json",
+   "sha256": "0f6a3a67bcc8242a9dd31687482a939a9113ee68ceb930471de96d4766f71385",
+   "count": 156
+  },
+  {
+   "subjectId": "default_law_2_9",
+   "madhhab": "",
+   "path": "banks/munazzamat_questions.json",
+   "sha256": "799ca77a1ce134a5901f1b9ac78006c4c6c150101ba8f555dc293b65d25aa373",
+   "count": 164
+  },
+  {
+   "subjectId": "default_law_3_5",
+   "madhhab": "non_hanafi",
+   "path": "banks/usul35_questions.json",
+   "sha256": "b01bb1300cc42ba723d91fe7338da7e4b44fe99d391768054d001b9cd6bc738f",
+   "count": 154
+  },
+  {
+   "subjectId": "default_law_4_1",
+   "madhhab": "shafii",
+   "path": "banks/shafii4_questions.json",
+   "sha256": "0c9830f06e8a3ded3f997371e9dc2e9a3b1da195977ac5a28a9e5817fd58e19c",
+   "count": 191
+  },
+  {
+   "subjectId": "default_law_4_5",
+   "madhhab": "",
+   "path": "banks/tanfiz.json",
+   "sha256": "c120717256fbfefd53786911195c0e4e2f38df98c673d1fce1562f2fbfe75338",
+   "count": 272
+  },
+  {
+   "subjectId": "default_law_4_8",
+   "madhhab": "",
+   "path": "banks/hukm8_questions.json",
+   "sha256": "af8f2b4c5eefd52442aa443829f55f8d5e267350ae0ec36e89222223d3ba88e0",
+   "count": 156
+  },
+  {
+   "subjectId": "default_sharia_1_1",
+   "madhhab": "hanafi",
+   "path": "banks/fiqh1h_questions.json",
+   "sha256": "aa7cb71f49b160e7dc5139e043974206054cc8f33090c777949ce49eb7d16909",
+   "count": 152
+  },
+  {
+   "subjectId": "default_sharia_1_10",
+   "madhhab": "",
+   "path": "banks/tawhid1_questions.json",
+   "sha256": "3ef7a9c0c81671202c73c7590896924eb251d6768969cfbf9c9c88a6d90484cc",
+   "count": 154
+  },
+  {
+   "subjectId": "default_sharia_2_3",
+   "madhhab": "",
+   "path": "banks/tafsir_ayat_questions.json",
+   "sha256": "8c3c19ddb2d85f724ceb23cfaae924577915affaefd0a03559c674fefeca99e7",
+   "count": 308
+  },
+  {
+   "subjectId": "default_sharia_2_4",
+   "madhhab": "",
+   "path": "banks/muamalat_questions.json",
+   "sha256": "1ae16c1b8eebab97d8c5107a580655a1c5888f2dd037928b81081c823a213e6c",
+   "count": 161
+  },
+  {
+   "subjectId": "default_sharia_3_1",
+   "madhhab": "",
+   "path": "banks/ithbat_questions.json",
+   "sha256": "9a277ffef133bf23e0e555101224d672121817bc833ee0305701218f2760f362",
+   "count": 186
+  },
+  {
+   "subjectId": "default_sharia_3_10",
+   "madhhab": "",
+   "path": "banks/hadith3.json",
+   "sha256": "0cfc04688a1bea95ff3bb38df9c3388c1707ae1cf666819f18069f056dc06d06",
+   "count": 185
+  },
+  {
+   "subjectId": "default_law_3_2",
+   "madhhab": "",
+   "path": "banks/bay_questions.json",
+   "sha256": "cea03195a146b3766ee12f98a49dce0f8c5098019225251f867b24e96221c172",
+   "count": 164
+  },
+  {
+   "subjectId": "default_sharia_3_2",
+   "madhhab": "",
+   "path": "banks/tafsir3_questions.json",
+   "sha256": "c16a879a9f431781e0ce98c1e61f46fe33d7e67d39b16f96505a1918180269fc",
+   "count": 171
+  },
+  {
+   "subjectId": "default_law_3_1",
+   "madhhab": "",
+   "path": "banks/maliki3_questions.json",
+   "sha256": "7fa03d7f033af586f48980a700477b56356183e3d4d88097e8a0eb5c7520fc99",
+   "count": 151
+  },
+  {
+   "subjectId": "default_sharia_3_1",
+   "madhhab": "maliki",
+   "path": "banks/maliki3b_questions.json",
+   "sha256": "b069339287f9c3a3586808258da1bf50bd751b70716be1d020a9d791a67bcdf9",
+   "count": 152
+  },
+  {
+   "subjectId": "default_sharia_3_4",
+   "madhhab": "",
+   "path": "banks/jina3a_questions.json",
+   "sha256": "b293ed67688fd9c7ccce5be87e664ce912d3d409bb4c3e9c8639f917aaff4eac",
+   "count": 151
+  },
+  {
+   "subjectId": "default_law_2_4",
+   "madhhab": "",
+   "path": "banks/jina3a_questions_v2.json",
+   "sha256": "14e1e512fac0fd8ea00b65c929b802ee01b848ccade68d690c8e83b2ddc04909",
+   "count": 1124
+  }
+ ]
+}
