@@ -31,6 +31,7 @@
   .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
   header.site{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .bar{flex-wrap:wrap;row-gap:4px}
   .bar .mark{width:34px;height:34px;border-radius:10px}
   .bar .name{font-weight:700;font-size:17px}
   .bar a.back{margin-inline-start:auto;font-size:14px;text-decoration:none;color:var(--ink-soft)}
@@ -64,7 +65,12 @@ gtag('config', 'G-819C407SVN');
   <div class="wrap bar">
     <img class="mark" src="assets/icon.png" alt="">
     <span class="name">شريعة وقانون</span>
-    <a class="back" href="app.html">رجوع للصفحة الرئيسية</a>
+    <nav style="display:flex;gap:12px;margin-inline-start:auto;font-size:14px">
+      <a href="summaries.html" style="text-decoration:none;color:var(--ink-soft)">ملخصات</a>
+      <a href="exams.html" style="text-decoration:none;color:var(--ink-soft)">امتحانات</a>
+      <a href="books.html" style="text-decoration:none;color:var(--ink-soft)">كتب</a>
+    </nav>
+    <a class="back" href="app.html" style="margin-inline-start:0">رجوع للصفحة الرئيسية</a>
   </div>
 </header>
 
