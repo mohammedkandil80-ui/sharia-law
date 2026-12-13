@@ -178,9 +178,6 @@ gtag('config', 'G-819C407SVN');
   // صفحة خاصة: المفتاح بييجي في اللينك (#k=...) وبيتخزن محليًا، والبيانات كلها من /agg بالمفتاح.
   var API = '/api/stats?days=30';
   var AN = 'https://sharia-law-stats.sharia-law.workers.dev/agg?days=30';  // احتياطي لو الدومين مش عليه Function
-  var STORE_KEY = 'mk_stats_key';
-  var COOKIE = 'mk_stats_key';
-  var YEAR = 31536000;
 
   var gate = document.getElementById('gate');
   var content = document.getElementById('content');
@@ -195,34 +192,13 @@ gtag('config', 'G-819C407SVN');
     var m = h.match(/[#&]k=([A-Za-z0-9_-]+)/) || q.match(/[?&]k=([A-Za-z0-9_-]+)/);
     return m ? m[1] : '';
   }
-  // الكوكي: سنة كاملة، على كل الموقع، وبتتقرأ من الصفحة (document.cookie) ومن السيرفر (/api/stats)
-  function cookieGet() {
-    try {
-      var m = document.cookie.match(/(?:^|;\s*)mk_stats_key=([^;]+)/);
-      return m ? decodeURIComponent(m[1]) : '';
-    } catch (e) { return ''; }
-  }
-  function cookieSet(v) {
-    try { document.cookie = COOKIE + '=' + encodeURIComponent(v) + '; Max-Age=' + YEAR + '; Path=/; SameSite=Lax; Secure'; } catch (e) {}
-  }
-  function cookieDel() {
-    try { document.cookie = COOKIE + '=; Max-Age=0; Path=/; SameSite=Lax; Secure'; } catch (e) {}
-  }
-  function saveKey(v) {
-    KEY = v;
-    try { localStorage.setItem(STORE_KEY, v); } catch (e) {}
-    cookieSet(v);
-  }
+  // المفتاح بيفضل في الذاكرة بس: مفيش localStorage ومفيش كوكي، عشان ما يتحفظش في أي بروفايل متصفح.
+  function saveKey(v) { KEY = v; }
 
   var KEY = keyFromUrl();
   if (KEY) {
-    // اللينك الشخصي #k=... : بيتخزن على طول وبعدين الباراميتر بيتشال من العنوان
-    saveKey(KEY);
+    // اللينك الشخصي #k=... : الباراميتر بيتشال من العنوان بعد القراءة، والمفتاح بيفضل في الذاكرة للجلسة دي بس
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  } else {
-    try { KEY = localStorage.getItem(STORE_KEY) || ''; } catch (e) { KEY = ''; }
-    if (!KEY) KEY = cookieGet();            // التخزين المحلي اتمسح؟ الكوكي بترجّع المفتاح
-    if (KEY) { try { localStorage.setItem(STORE_KEY, KEY); } catch (e) {} }
   }
 
   var gateMsg = document.getElementById('gate-msg');
@@ -230,8 +206,6 @@ gtag('config', 'G-819C407SVN');
   var gateForm = document.getElementById('gate-form');
 
   function deny(message) {
-    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
-    cookieDel();
     KEY = '';
     content.hidden = true;
     gate.hidden = false;
@@ -341,7 +315,6 @@ gtag('config', 'G-819C407SVN');
         return res.json();
       })
       .then(function (a) {
-        if (KEY) cookieSet(KEY);   // يضمن إن الكوكي موجودة حتى لو المفتاح جه من التخزين المحلي
         render(a);
         hideMsg();
         var t = new Date();
@@ -356,14 +329,14 @@ gtag('config', 'G-819C407SVN');
 
   document.getElementById('refresh').addEventListener('click', load);
 
-  // لينك شخصي للمفضلة: المفتاح بيتحط في اللينك مرة واحدة والصفحة بتخزنه لوحدها
+  // لينك شخصي: المفتاح في اللينك نفسه، والصفحة مش بتخزنه
   document.getElementById('mklink').addEventListener('click', function () {
-    var k = KEY || cookieGet();
+    var k = KEY;
     var msg = document.getElementById('mklink-msg');
     msg.hidden = false;
     if (!k) { msg.textContent = 'مفيش مفتاح محفوظ على الجهاز ده.'; return; }
     var link = location.origin + '/stats#k=' + encodeURIComponent(k);
-    var done = function () { msg.textContent = 'اتنسخ. الصقه في المفضلة، وأي فتح ليه بعد كده بيدخّلك على طول.'; };
+    var done = function () { msg.textContent = 'اتنسخ. الصقه في المفضلة، وأي فتح ليه بيدخّلك على طول — من غير ما المفتاح يتخزن في المتصفح.'; };
     var fail = function () { msg.textContent = 'النسخ مش متاح هنا — اعمله من متصفح الجهاز.'; };
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(link).then(done, fail); }
