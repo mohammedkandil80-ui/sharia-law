@@ -2,14 +2,14 @@
 
 الصفحة الرسمية لتطبيق **شريعة وقانون** من **MK Apps** — تطبيق مجاني لطلاب الشريعة والقانون.
 
-- الموقع: https://mohammedkandil80-ui.github.io/sharia-law/
-- المتجر: https://mohammedkandil80-ui.github.io/sharia-law/store.html
-- من نحن: https://mohammedkandil80-ui.github.io/sharia-law/about.html
-- أسئلة شائعة: https://mohammedkandil80-ui.github.io/sharia-law/faq.html
-- تحميل التطبيق (APK): https://github.com/mohammedkandil80-ui/sharia-law/releases/latest/download/sharia-law.apk
-- سياسة الخصوصية: https://mohammedkandil80-ui.github.io/sharia-law/privacy.html
-- إعداد: محمد قنديل
+- الموقع: https://mkapps-store.pages.dev/
+- المتجر: https://mkapps-store.pages.dev/store
+- من نحن: https://mkapps-store.pages.dev/about
+- أسئلة شائعة: https://mkapps-store.pages.dev/faq
+- تحميل التطبيق (APK): https://mkapps-store.pages.dev/app
+- سياسة الخصوصية: https://mkapps-store.pages.dev/privacy
+- الناشر: MK Apps
 
 تطبيق شريعة وقانون: مواد دراسية منظمة لطلاب كليات الشريعة والقانون ومعاهد المعاونين القضائيين في مصر، وتدريب على الحالات القانونية وأحكام محكمة النقض، وأسئلة فقهية، ومساعد ذكي، وألعاب تعليمية. مجاني بالكامل، بدون إعلانات وبدون اشتراك.
 
-الموقع صفحة واحدة (HTML/CSS) بدون أي مكتبات خارجية، وبيستضاف على GitHub Pages.
+الموقع صفحة واحدة (HTML/CSS) بدون أي مكتبات خارجية.

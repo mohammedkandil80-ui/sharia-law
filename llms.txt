@@ -8,7 +8,7 @@
 
 - الاسم: MK Apps — متجر تطبيقات تعليمية عربية.
 - التطبيق الأول: «شريعة وقانون» (Sharia & Law).
-- إعداد: محمد قنديل. Author: Mohammed Kandil.
+- الناشر: MK Apps — Publisher: MK Apps.
 - الموقع: https://mkapps-store.pages.dev/app
 - المتجر: https://mkapps-store.pages.dev/store
 - من نحن: https://mkapps-store.pages.dev/about

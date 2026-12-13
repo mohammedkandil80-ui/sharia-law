@@ -103,7 +103,6 @@ gtag('config', 'G-819C407SVN');
     <h1>مش متاح</h1>
     <p class="sub">الصفحة دي خاصة بإدارة المتجر. ادخل بحساب الإدارة عشان تفتح.</p>
     <button id="google-btn" class="btn btn-gold" type="button" style="margin-bottom:14px">ادخل بحساب Google</button>
-    <p class="hint" style="margin:-6px 0 14px">الحساب المسموح: mohammedkandil80@gmail.com</p>
     <p class="gate-sep" style="margin:0 0 12px;font-size:13px;color:#6b7280">أو بالمفتاح القديم:</p>
     <form id="gate-form" class="gate-form" autocomplete="off">
       <label class="gate-label" for="gate-key">المفتاح</label>
@@ -383,6 +382,7 @@ gtag('config', 'G-819C407SVN');
   var SDK = new URL('assets/fb/', document.baseURI).href;
   var btn = document.getElementById('google-btn');
   var msg = document.getElementById('gate-msg');
+  var ADMIN_EMAIL = atob('bW9oYW1tZWRrYW5kaWw4MEBnbWFpbC5jb20='); // حساب الإدارة
   function say(t) { if (msg) { msg.textContent = t; msg.hidden = !t; } }
   if (!CFG || !btn) return;
   Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js')]).then(function (mods) {
@@ -392,7 +392,7 @@ gtag('config', 'G-819C407SVN');
     authMod.onAuthStateChanged(auth, function (user) {
       if (!user) return;
       var email = String(user.email || '').toLowerCase();
-      if (email !== 'mohammedkandil80@gmail.com') {
+      if (email !== ADMIN_EMAIL) {
         say('الحساب ده مش مسموح. ادخل بحساب الإدارة.');
         authMod.signOut(auth);
         return;
