@@ -1,6 +1,6 @@
 {
- "version": 8,
- "generatedAt": "2026-12-13T12:21:56Z",
+ "version": 9,
+ "generatedAt": "2026-12-13T13:50:16Z",
  "banks": [
   {
    "subjectId": "default_law_1_1",
@@ -20,7 +20,7 @@
    "subjectId": "default_law_1_2",
    "madhhab": "",
    "path": "banks/madkhal_questions_v2.json",
-   "sha256": "1ee1dbc3b991217008a23b5d2add551af87c25ba0b901c53a64883afc4f5e054",
+   "sha256": "7249a70f47c60a9906b82efe8876b54403d684f448cf80504a14329bac550caa",
    "count": 1331
   },
   {
@@ -195,7 +195,7 @@
    "subjectId": "default_law_2_4",
    "madhhab": "",
    "path": "banks/jina3a_questions_v2.json",
-   "sha256": "14e1e512fac0fd8ea00b65c929b802ee01b848ccade68d690c8e83b2ddc04909",
+   "sha256": "2bcdc711d1619b7cdd25390092dd4f039efc6b44ee2277de4a5e2ca86603e2ba",
    "count": 1124
   }
  ]
