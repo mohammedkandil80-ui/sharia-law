@@ -1,6 +1,6 @@
 {
- "version": 9,
- "generatedAt": "2026-12-13T13:50:16Z",
+ "version": 10,
+ "generatedAt": "2026-12-13T14:31:12Z",
  "banks": [
   {
    "subjectId": "default_law_1_1",
@@ -26,9 +26,9 @@
   {
    "subjectId": "default_law_1_4",
    "madhhab": "",
-   "path": "banks/ejram.json",
-   "sha256": "059fe945471dd4ec16f11916c70d058bfa0cb81c5cf2c62431a3544e503b9e76",
-   "count": 169
+   "path": "banks/ejram_questions_v2.json",
+   "sha256": "3bbc72224956178d77330c42b9aa3f180311ba750e5fbbf5a23d03fa72ed42df",
+   "count": 618
   },
   {
    "subjectId": "default_law_1_5",
