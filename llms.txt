@@ -1,6 +1,7 @@
 # MK Apps — شريعة وقانون
 
 > MK Apps: متجر تطبيقات تعليمية عربية، تُراجَع تطبيقاته قبل النشر. أول تطبيقاته «شريعة وقانون»، تطبيق أندرويد مجاني لطلاب الشريعة والقانون في مصر.
+> آخر تحديث لهذا الملف: 13 ديسمبر 2026 — يعكس الإصدار 1.3.10 من التطبيق.
 > MK Apps is an Arabic educational app store where every app is reviewed before publishing. Its first app is «شريعة وقانون» (Sharia & Law), a free Android study app for sharia and law students in Egypt.
 
 ## الهوية | Identity
@@ -26,9 +27,8 @@
 ## التحميل | Download
 
 - صفحة التطبيق: https://mkapps-store.pages.dev/app
-- ملف التطبيق (APK): https://github.com/mohammedkandil80-ui/sharia-law/releases/latest/download/sharia-law.apk
-- الإصدار الحالي: 1.2.2 (versionCode 5) — إصدار المتجر v7.6 — الحجم حوالي 35 ميجا — أندرويد 6.0 أو أحدث.
-- اسم الحزمة: com.shariaandlaw.sharia_law
+- ملف التطبيق (APK): https://sharia-law-dl.sharia-law.workers.dev/sharia-law-1.3.10-2025-universal.apk
+- الإصدار الحالي: 1.3.10 — بتاريخ 12 ديسمبر 2026 — الحجم حوالي 55 ميجا — أندرويد 6.0 أو أحدث.
 
 ## ملاحظات | Notes
 
