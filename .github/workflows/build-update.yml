@@ -34,7 +34,6 @@ jobs:
         with:
           name: apk-1.3.14-universal
           path: |
-            builds/app-arm64-v8a-unsigned.apk
-            builds/app-armeabi-v7a-unsigned.apk
+            builds/app-universal-unsigned.apk
             build-run.log
           if-no-files-found: warn
