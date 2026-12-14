@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: mohammedkandil80-ui/sharia-app
-          ref: b3dde955d043b088729567dab9f796af786a5e9e
+          ref: 7a2e86427fad9707b074dff8bd80bf99cf4cab1c
           token: ${{ secrets.APP_REPO_TOKEN }}
           fetch-depth: 0
 
