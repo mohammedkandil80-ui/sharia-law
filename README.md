@@ -1,15 +1,6 @@
-# موقع شريعة وقانون
+# Site mirror
 
-الصفحة الرسمية لتطبيق **شريعة وقانون** من **MK Apps** — تطبيق مجاني لطلاب الشريعة والقانون.
+Static mirror of the MK Apps site. Kept for internal publishing only; not the canonical source.
 
-- الموقع: https://mkapps-store.pages.dev/
-- المتجر: https://mkapps-store.pages.dev/store
-- من نحن: https://mkapps-store.pages.dev/about
-- أسئلة شائعة: https://mkapps-store.pages.dev/faq
-- تحميل التطبيق (APK): https://mkapps-store.pages.dev/app
-- سياسة الخصوصية: https://mkapps-store.pages.dev/privacy
-- الناشر: MK Apps
-
-تطبيق شريعة وقانون: مواد دراسية منظمة لطلاب كليات الشريعة والقانون ومعاهد المعاونين القضائيين في مصر، وتدريب على الحالات القانونية وأحكام محكمة النقض، وأسئلة فقهية، ومساعد ذكي، وألعاب تعليمية. مجاني بالكامل، بدون إعلانات وبدون اشتراك.
-
-الموقع صفحة واحدة (HTML/CSS) بدون أي مكتبات خارجية.
+- No application binaries are hosted here.
+- No download links are published here.
