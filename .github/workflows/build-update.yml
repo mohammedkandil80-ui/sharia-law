@@ -1,4 +1,4 @@
-name: build-apk-1.3.14-update
+name: build-apk-1.3.14-arm64
 
 on:
   workflow_dispatch:
@@ -25,15 +25,18 @@ jobs:
           token: ${{ secrets.APP_REPO_TOKEN }}
           fetch-depth: 0
 
-      - name: Build release APK (unsigned)
-        run: bash b39.sh universal
+      - name: Build release APK (unsigned, arm64 only)
+        run: |
+          # the split branch of b39.sh hardcodes a base version code of 20; keep the requested 2029
+          sed -i 's/BUILDNO=20;/BUILDNO=${APPCODE:-20};/' b39.sh
+          bash b39.sh arm64
 
       - name: Upload APK artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: apk-1.3.14-update
+          name: apk-1.3.14-arm64
           path: |
-            builds/app-universal-unsigned.apk
+            builds/app-arm64-v8a-unsigned.apk
             build-run.log
           if-no-files-found: warn
