@@ -25,30 +25,30 @@ jobs:
           token: ${{ secrets.APP_REPO_TOKEN }}
           fetch-depth: 0
 
-      - name: Restrict native ABIs to arm64-v8a + armeabi-v7a
+      - name: Restrict native ABIs to arm64-v8a only
         run: |
           python3 - <<'PY'
           import io
           p = 'b39.sh'
           s = io.open(p, encoding='utf-8').read()
           old = "    print('abiFilters removed: split-per-abi picks the ABI per APK')"
-          new = ("    s = s.replace('defaultConfig {', \"defaultConfig {\\n        ndk {\\n            abiFilters 'arm64-v8a', 'armeabi-v7a'\\n        }\", 1)\n"
+          new = ("    s = s.replace('defaultConfig {', \"defaultConfig {\\n        ndk {\\n            abiFilters 'arm64-v8a'\\n        }\", 1)\n"
                  "    io.open(p, 'w', encoding='utf-8').write(s)\n"
-                 "    print('abiFilters -> arm64-v8a + armeabi-v7a only (x86/x86_64 dropped)')")
+                 "    print('abiFilters -> arm64-v8a only')")
           assert old in s, 'PYSIZE print line not found in b39.sh'
           io.open(p, 'w', encoding='utf-8').write(s.replace(old, new, 1))
           print('b39.sh patched for arm-only universal')
           PY
           grep -n "abiFilters" b39.sh | head
 
-      - name: Build release APK (unsigned, arm64 + armeabi-v7a)
+      - name: Build release APK (unsigned, arm64-v8a only)
         run: bash b39.sh universal
 
       - name: Upload APK artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: apk-1.3.14-4034-universal
+          name: apk-1.3.14-4034-arm64
           path: |
             builds/app-universal-unsigned.apk
             build-run.log
