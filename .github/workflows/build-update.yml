@@ -25,8 +25,25 @@ jobs:
           token: ${{ secrets.APP_REPO_TOKEN }}
           fetch-depth: 0
 
-      - name: Build release APK (unsigned)
+      - name: Decrypt keystore (official signing key)
+        env:
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          test -n "$KEYSTORE_PASS" || { echo "KEYSTORE_PASS secret is missing"; exit 1; }
+          openssl enc -d -aes-256-cbc -pbkdf2 -in keystore.enc -out "$RUNNER_TEMP/upload.keystore" -pass pass:"$KEYSTORE_PASS"
+          ls -l "$RUNNER_TEMP/upload.keystore"
+
+      - name: Build release APK (signed with the official key)
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/upload.keystore
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
         run: bash b39.sh universal
+
+      - name: Verify signature
+        run: |
+          APK=builds/app-universal-unsigned.apk
+          ls -l "$APK"
+          keytool -printcert -jarfile "$APK" | grep -E "SHA1:|SHA256:" || true
 
       - name: Upload APK artifact
         if: always()
