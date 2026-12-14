@@ -28,12 +28,29 @@ jobs:
       - name: Build release APK (unsigned, arm64 + armeabi-v7a)
         run: |
           set -euo pipefail
-          # the split branch of b39.sh hardcodes a base version code of 20; keep the requested APPCODE
-          sed -i 's/BUILDNO=20;/BUILDNO=${APPCODE:-20};/' b39.sh
           python3 - <<'PYINJ'
           import io
           p = 'b39.sh'
           s = io.open(p, encoding='utf-8').read()
+
+          # 1) the split branch of b39.sh hardcodes a base version code of 20
+          s = s.replace('BUILDNO=20;', 'BUILDNO=${APPCODE:-20};')
+
+          # 2) patch 219 edits the story_repository/story_viewer files that the 211 overlay replaces,
+          #    so it has to run after that overlay, not inside the standalone loop that runs before it
+          s = s.replace(' patch/219-viewer-name.py', '')
+          marker214 = '# ---------- patch 214 (1.3.12): subjectId grouping in tahael ----------'
+          p219 = (
+              '# patch 219 needs the 211 overlay version of story_repository/story_viewer\n'
+              'if [ -f /tmp/proj/patch/219-viewer-name.py ]; then\n'
+              '  echo "applying (standalone, after 211): patch/219-viewer-name.py"\n'
+              '  python3 /tmp/proj/patch/219-viewer-name.py || { echo "PATCH 219 FAILED"; exit 1; }\n'
+              'fi\n\n'
+          )
+          if 'PATCH 219 FAILED' not in s and marker214 in s:
+              s = s.replace(marker214, p219 + marker214, 1)
+
+          # 3) ndk abiFilters conflict with --split-per-abi
           marker = 'echo "=== build $ABI'
           block = (
               "python3 - <<'PYABI'\n"
@@ -49,8 +66,8 @@ jobs:
           )
           if 'ABI: ndk abiFilters removed' not in s and marker in s:
               s = s.replace(marker, block + marker, 1)
-              io.open(p, 'w', encoding='utf-8').write(s)
-              print('b39.sh: abiFilters cleanup inserted')
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('b39.sh: injections applied (version code, patch 219 order, abiFilters)')
           PYINJ
           bash b39.sh arm64
 
