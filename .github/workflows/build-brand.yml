@@ -53,8 +53,10 @@ jobs:
             *)     zip -q -d builds/app-universal-unsigned.apk 'lib/x86/*' 'lib/x86_64/*' || true ;;
           esac
           echo "ABIs left:"; unzip -l builds/app-universal-unsigned.apk | awk '{print $4}' | grep '^lib/' | cut -d/ -f2 | sort -u
-          echo "fonts in APK:"; unzip -l builds/app-universal-unsigned.apk | grep -c 'flutter_assets/assets/fonts/'
-          echo "theme icons in APK:"; unzip -l builds/app-universal-unsigned.apk | grep -c 'ic_launcher_'
+          echo "fonts in APK: $(unzip -l builds/app-universal-unsigned.apk | grep -c 'flutter_assets/assets/fonts/' || true)"
+          echo "question assets in APK: $(unzip -l builds/app-universal-unsigned.apk | grep -c 'flutter_assets/assets/questions/' || true)"
+          echo "grounded bank in APK: $(unzip -l builds/app-universal-unsigned.apk | grep -c 'flutter_assets/assets/bank/' || true)"
+          echo "alias xml in APK: $(/home/runner/android-sdk/build-tools/36.0.0/aapt2 dump xmltree --file AndroidManifest.xml builds/app-universal-unsigned.apk | grep -c 'activity-alias' || true)"
           ls -l builds/app-universal-unsigned.apk
 
       - name: Upload APK artifact
