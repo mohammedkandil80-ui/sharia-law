@@ -31,7 +31,7 @@ jobs:
 
       - name: Overlay brand 256 payload
         run: |
-          curl -sSL --retry 3 -o /tmp/brand256.tgz "https://github.com/mohammedkandil80-ui/sharia-downloads/releases/download/v-brand267/brand267-payload.tgz"
+          curl -sSL --retry 3 -o /tmp/brand256.tgz "https://github.com/mohammedkandil80-ui/sharia-downloads/releases/download/v-brand268/brand268-payload.tgz"
           ls -l /tmp/brand256.tgz
           tar xzf /tmp/brand256.tgz -C .
           ls -l patch/256-brand.py b39.sh
