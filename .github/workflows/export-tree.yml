@@ -1,0 +1,43 @@
+name: export-tree
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DIST: store
+      SELF_UPDATE: "true"
+      CALLS: "1"
+      APPVER: "1.3.14"
+      APPCODE: "4072"
+      PATCH_ONLY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: mohammedkandil80-ui/sharia-app
+          ref: 9012756ada4a18f062dee3bee131fbc9af0d9b66
+          token: ${{ secrets.APP_REPO_TOKEN }}
+          fetch-depth: 0
+      - name: Overlay payload
+        run: |
+          curl -sSL --retry 3 -o /tmp/b.tgz "https://github.com/mohammedkandil80-ui/sharia-downloads/releases/download/v-brand263b/brand263b-payload.tgz"
+          tar xzf /tmp/b.tgz -C .
+      - name: Patch the tree
+        run: bash b39.sh universal || true
+      - name: Tar the patched tree for re-anchoring
+        if: always()
+        run: |
+          cd /tmp/proj && tar czf "$GITHUB_WORKSPACE/tree-9012756-262-257.tgz" sharia_law/lib sharia_law/pubspec.yaml sharia_law/assets/questions 2>/dev/null || tar czf "$GITHUB_WORKSPACE/tree-9012756-262-257.tgz" sharia_law/lib sharia_law/pubspec.yaml
+          ls -l "$GITHUB_WORKSPACE/tree-9012756-262-257.tgz"
+          echo "=== loader import block ==="; sed -n 1,12p /tmp/proj/sharia_law/lib/features/questions/data/question_bank_loader.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tree-9012756-262-257
+          path: |
+            tree-9012756-262-257.tgz
+            build-run.log
+          if-no-files-found: warn
