@@ -59,6 +59,31 @@ jobs:
           echo "alias xml in APK: $(/home/runner/android-sdk/build-tools/36.0.0/aapt2 dump xmltree --file AndroidManifest.xml builds/app-universal-unsigned.apk | grep -c 'activity-alias' || true)"
           ls -l builds/app-universal-unsigned.apk
 
+      - name: Gate - launcher icon resources in the APK
+        run: |
+          set -e
+          APK=builds/app-universal-unsigned.apk
+          AAPT=$(ls -d $ANDROID_SDK_ROOT/build-tools/* | sort -V | tail -1)/aapt2
+          $AAPT dump resources "$APK" > /tmp/res.txt 2>&1 || { echo "GATE FAILED: aapt2 dump resources failed"; cat /tmp/res.txt | head -20; exit 1; }
+          MISS=0
+          for T in clean_light night_gold modern_gradient warm_soft neon corporate_blue emerald; do
+            if grep -q "mipmap/ic_launcher_$T$" /tmp/res.txt; then
+              echo "GATE ok: mipmap/ic_launcher_$T present"
+            else
+              echo "GATE FAILED: mipmap/ic_launcher_$T missing from the APK"
+              MISS=$((MISS+1))
+            fi
+          done
+          if grep -q "mipmap/ic_launcher$" /tmp/res.txt; then echo "GATE ok: base mipmap/ic_launcher present"; else echo "GATE FAILED: base mipmap/ic_launcher missing"; MISS=$((MISS+1)); fi
+          ALIAS=$($AAPT dump xmltree --file AndroidManifest.xml "$APK" 2>/dev/null | grep -c 'activity-alias' || true)
+          echo "GATE: activity-alias count = $ALIAS"
+          [ "$ALIAS" -ge 7 ] || { echo "GATE FAILED: only $ALIAS activity-aliases in the manifest"; MISS=$((MISS+1)); }
+          ICON=$($AAPT dump badging "$APK" 2>/dev/null | grep -c "^application-icon" || true)
+          echo "GATE: application-icon entries = $ICON"
+          [ "$ICON" -ge 1 ] || { echo "GATE FAILED: no application icon resolved"; MISS=$((MISS+1)); }
+          [ "$MISS" -eq 0 ] || { echo "GATE FAILED: $MISS icon problem(s)"; exit 1; }
+          echo "GATE: launcher icon resources OK"
+
       - name: Upload APK artifact
         if: always()
         uses: actions/upload-artifact@v4
