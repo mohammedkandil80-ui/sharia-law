@@ -15,23 +15,23 @@ jobs:
       SELF_UPDATE: "true"
       CALLS: "1"
       APPVER: "1.3.14"
-      APPCODE: "4042"
+      APPCODE: "4041"
     steps:
       - name: Checkout build tree (private repo)
         uses: actions/checkout@v4
         with:
           repository: mohammedkandil80-ui/sharia-app
-          ref: 0b7742342eb6cb07f20599e40d64152cc3d90f44
+          ref: 0c131659a06dc3fc9ea1c9eb761a9361d67f0268
           token: ${{ secrets.APP_REPO_TOKEN }}
           fetch-depth: 0
 
       - name: Build release APK (unsigned, universal)
         run: bash b39.sh universal
 
-      - name: Strip everything except lib/armeabi-v7a from the APK
+      - name: Strip everything except lib/arm64-v8a from the APK
         run: |
           ls -l builds/app-universal-unsigned.apk
-          zip -q -d builds/app-universal-unsigned.apk 'lib/x86/*' 'lib/x86_64/*' 'lib/arm64-v8a/*' || true
+          zip -q -d builds/app-universal-unsigned.apk 'lib/x86/*' 'lib/x86_64/*' 'lib/armeabi-v7a/*' || true
           echo "ABIs left:"; unzip -l builds/app-universal-unsigned.apk | awk '{print $4}' | grep '^lib/' | cut -d/ -f2 | sort -u
           ls -l builds/app-universal-unsigned.apk
 
@@ -39,7 +39,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: apk-1.3.14-4042-armv7
+          name: apk-1.3.14-4041-arm64
           path: |
             builds/app-universal-unsigned.apk
             build-run.log
