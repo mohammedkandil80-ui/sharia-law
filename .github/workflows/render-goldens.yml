@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
       - name: Overlay brand payload
         run: |
-          curl -sSL --retry 3 -o /tmp/brand.tgz "https://github.com/mohammedkandil80-ui/sharia-downloads/releases/download/v-brand257f/brand257f-payload.tgz"
+          curl -sSL --retry 3 -o /tmp/brand.tgz "https://github.com/mohammedkandil80-ui/sharia-downloads/releases/download/v-brand262/brand262-payload.tgz"
           tar xzf /tmp/brand.tgz -C .
           grep -c 'PATCH 256' b39.sh
       - name: Prepare tree (patches + scaffold + pub get; render mode exits non-zero by design)
