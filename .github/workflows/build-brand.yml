@@ -106,7 +106,7 @@ jobs:
           $AAPT dump xmltree --file AndroidManifest.xml "$APK" > /tmp/mtree.txt 2>&1
           for T in clean_light night_gold modern_gradient warm_soft neon corporate_blue emerald; do
             grep -q "MainActivity_$T" /tmp/mtree.txt || { echo "GATE FAILED: manifest alias MainActivity_$T missing"; exit 1; }
-            grep -qx "$T" /tmp/dexstr.txt || { echo "GATE FAILED: theme id $T not in the Kotlin icon list (dex)"; exit 1; }
+            grep -qE "^[[:space:]]*$T[[:space:]]*$" /tmp/dexstr.txt || { echo "GATE FAILED: theme id $T not in the Kotlin icon list (dex)"; exit 1; }
           done
           echo 'GATE: alias names in Kotlin match the manifest aliases and all seven theme ids are in the dex'
           echo 'GATE: launcher icon channel OK'
