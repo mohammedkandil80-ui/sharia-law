@@ -15,13 +15,13 @@ jobs:
       SELF_UPDATE: "true"
       CALLS: "1"
       APPVER: "1.3.14"
-      APPCODE: "4038"
+      APPCODE: "4039"
     steps:
       - name: Checkout build tree (private repo)
         uses: actions/checkout@v4
         with:
           repository: mohammedkandil80-ui/sharia-app
-          ref: adb1abcfe4c36acf23df5be3f9ba3b9a4f84a68b
+          ref: 2301f90c3be624f7d4729b5d5e4ed1b5ad46f47d
           token: ${{ secrets.APP_REPO_TOKEN }}
           fetch-depth: 0
 
@@ -32,7 +32,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: apk-1.3.14-4038-universal
+          name: apk-1.3.14-4039-universal
           path: |
             builds/app-universal-unsigned.apk
             build-run.log
