@@ -12,7 +12,7 @@ jobs:
       SELF_UPDATE: "true"
       CALLS: "1"
       APPVER: "1.3.14"
-      APPCODE: "4068"
+      APPCODE: "4069"
       RENDER_ONLY: "1"
     steps:
       - name: Checkout build tree (private repo)
@@ -24,23 +24,34 @@ jobs:
           fetch-depth: 0
       - name: Overlay brand payload
         run: |
-          curl -sSL --retry 3 -o /tmp/brand.tgz "https://github.com/mohammedkandil80-ui/sharia-downloads/releases/download/v-brand257d/brand257d-payload.tgz"
+          curl -sSL --retry 3 -o /tmp/brand.tgz "https://github.com/mohammedkandil80-ui/sharia-downloads/releases/download/v-brand257e/brand257e-payload.tgz"
           tar xzf /tmp/brand.tgz -C .
           grep -c 'PATCH 256' b39.sh
-      - name: Render goldens (b39 exits non-zero on purpose in render mode)
+      - name: Prepare tree (patches + scaffold + pub get; render mode exits non-zero by design)
         run: bash b39.sh universal || true
-      - name: Show renders
+      - name: Render the 7-theme gallery goldens with the bundled brand fonts
         if: always()
         run: |
-          ls -l builds/renders/ 2>/dev/null | head -20 || echo "NO RENDERS DIR"
-          ls -l test/goldens/ 2>/dev/null | head -20 || true
+          export FLUTTER_DIR="$HOME/flutter327"
+          export JAVA_HOME="$HOME/jdk17"
+          export ANDROID_SDK_ROOT="$HOME/android-sdk"
+          export FLUTTER_ROOT="$FLUTTER_DIR"
+          export PATH="$JAVA_HOME/bin:$FLUTTER_DIR/bin:$PATH"
+          cd /tmp/proj/sharia_law || exit 0
+          ls -l assets/fonts/ || true
+          flutter test test/render/theme_gallery_test.dart --update-goldens 2>&1 | tail -40
+          mkdir -p "$GITHUB_WORKSPACE/builds/renders/gallery"
+          cp test/render/goldens/*.png "$GITHUB_WORKSPACE/builds/renders/gallery/" 2>/dev/null || echo "NO GALLERY GOLDENS"
+          ls -l "$GITHUB_WORKSPACE/builds/renders/gallery" | head -20 || true
+      - name: Show renders
+        if: always()
+        run: ls -lR builds/renders 2>/dev/null | head -40 || echo "NO RENDERS DIR"
       - name: Upload renders
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: renders-1.3.14-4068
+          name: renders-1.3.14-4069
           path: |
             builds/renders/**
-            test/goldens/**
             build-run.log
           if-no-files-found: warn
