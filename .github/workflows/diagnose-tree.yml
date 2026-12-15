@@ -1,0 +1,50 @@
+name: diagnose-tree
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DIST: store
+      SELF_UPDATE: "true"
+      CALLS: "1"
+      APPVER: "1.3.14"
+      APPCODE: "4070"
+      PATCH_ONLY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: mohammedkandil80-ui/sharia-app
+          ref: 9012756ada4a18f062dee3bee131fbc9af0d9b66
+          token: ${{ secrets.APP_REPO_TOKEN }}
+          fetch-depth: 0
+      - name: Overlay payload
+        run: |
+          curl -sSL --retry 3 -o /tmp/b.tgz "https://github.com/mohammedkandil80-ui/sharia-downloads/releases/download/v-brand263a/brand263a-payload.tgz"
+          tar xzf /tmp/b.tgz -C .
+      - name: Patch tree then dump diagnostics
+        run: bash b39.sh universal || true
+      - name: Dump theme and suggestion facts
+        if: always()
+        run: |
+          T=/tmp/proj/sharia_law
+          echo "=== kAppThemeSpecs ==="; sed -n '/kAppThemeSpecs = <AppThemeSpec>/,/];/p' $T/lib/core/theme/app_theme_specs.dart
+          echo "=== spec count ==="; grep -c '^final AppThemeSpec _' $T/lib/core/theme/app_theme_specs.dart
+          echo "=== picker loop ==="; grep -rn "kAppThemeSpecs" $T/lib --include=*.dart | head
+          echo "=== kAppThemes ==="; grep -rn "kAppThemes" $T/lib --include=*.dart | head
+          echo "=== suggestions ==="; grep -rn "FollowSuggestionsSection" $T/lib --include=*.dart | head
+          echo "=== discover_tab Suggest ==="; grep -n "Suggest" $T/lib/features/discover/presentation/discover_tab.dart | head
+          echo "=== search_screen Suggest ==="; grep -n "Suggest" $T/lib/features/search/presentation/search_screen.dart | head
+          echo "=== originals in 9012756 ==="; grep -rn "FollowSuggestionsSection" $GITHUB_WORKSPACE/lib --include=*.dart | head
+          echo "=== discover import diff ==="; diff <(grep '^import' $GITHUB_WORKSPACE/lib/features/discover/presentation/discover_tab.dart) <(grep '^import' $T/lib/features/discover/presentation/discover_tab.dart) | head -20
+          echo "=== search import diff ==="; diff <(grep '^import' $GITHUB_WORKSPACE/lib/features/search/presentation/search_screen.dart) <(grep '^import' $T/lib/features/search/presentation/search_screen.dart) | head -20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag-4070
+          path: |
+            build-run.log
+          if-no-files-found: warn
