@@ -115,6 +115,30 @@ jobs:
           echo 'GATE: alias names in Kotlin match the manifest aliases and all seven theme ids are in the dex'
           echo 'GATE: launcher icon channel OK'
 
+      - name: Collect obfuscation symbols + R8 mapping
+        if: always()
+        run: |
+          mkdir -p builds/symbols
+          for d in /tmp/proj/sharia_law/symbols /tmp/proj/symbols "$PWD/symbols"; do
+            if [ -d "$d" ]; then cp -r "$d"/. builds/symbols/ || true; fi
+          done
+          MAP=$(find /tmp/proj -path '*/outputs/mapping/release/mapping.txt' 2>/dev/null | head -1)
+          if [ -n "$MAP" ]; then cp "$MAP" builds/mapping.txt; fi
+          echo "symbols files: $(find builds/symbols -type f | wc -l)"
+          du -sh builds/symbols 2>/dev/null || true
+          ls -l builds/symbols | head -5 || true
+          if [ -f builds/mapping.txt ]; then echo "R8 mapping.txt present: $(wc -l < builds/mapping.txt) lines"; else echo "no mapping.txt (R8 mapping not produced)"; fi
+
+      - name: Upload obfuscation symbols
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: symbols-${{ inputs.appver }}-${{ inputs.appcode }}
+          path: |
+            builds/symbols/**
+            builds/mapping.txt
+          if-no-files-found: warn
+
       - name: Upload APK artifact
         if: always()
         uses: actions/upload-artifact@v4
