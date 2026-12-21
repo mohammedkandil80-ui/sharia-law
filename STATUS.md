@@ -29,7 +29,7 @@
 
 ## ملاحظات المتجر
 
-- **اتصلح ٢١ ديسمبر (متأكد بالقياس ١١:١٢):** المسارات الغلط بقت ترجّع **٤٠٤ حقيقي** — `/app/xyz-random-123/` · `/anything-not-real` · `/definitely-not-a-page-9f3x` كلهم ٤٠٤ بصفحة «الصفحة مش موجودة» (18,895B · `noindex,follow`). السبب: اتشال `/* /index.html 200` من الـ`_redirects` والوركر بقى بيرجّع 404 حقيقي بصفحة خطأ (قبل كده كانت بترجّع الرئيسية بـ٢٠٠). الموقع بقى Advanced Mode بالوركر `_worker.js`، وفيه `/api/publish-request` (استقبال طلبات نشر) وحجب `/_source`.
+- **اتصلح ٢١ ديسمبر (متأكد بالقياس ١١:١٢):** المسارات الغلط بقت ترجّع **٤٠٤ حقيقي** — `/app/xyz-random-123/` · `/anything-not-real` · `/definitely-not-a-page-9f3x` كلهم ٤٠٤ بصفحة «الصفحة مش موجودة» (18,895B · `noindex,follow`). السبب: اتشال `/* /index.html 200` من الـ`_redirects` والوركر بقى بيرجّع 404 حقيقي بصفحة خطأ (قبل كده كانت بترجّع الرئيسية بـ٢٠٠) · **متحقق بالقياس ١١:١٢:** `/app/xyz-random-123/` و`/anything-not-real` و`/definitely-not-a-page-9f3x` كلهم **٤٠٤** بصفحة «الصفحة مش موجودة» (18,895B · `noindex,follow`). الموقع بقى Advanced Mode بالوركر `_worker.js`، وفيه `/api/publish-request` (استقبال طلبات نشر) وحجب `/_source`.
 - **٥ صفحات محتوى جديدة:** `/install-apk/` · `/apk-safe/` · `/choose-quran-app/` · `/choose-prayer-app/` · `/choose-german-app/`. الـsitemap بقى **٥٥ لينك** بدون تكرار.
 - «MK Apps» اتشال من **النص المرئي** في كل صفحات التطبيقات، والاسم الظاهر بقى **MK Store**. فاضل «MK Apps» في `JSON-LD` كـ`author` — ده مقصود (الشركة).
 - `/api/stats` **معلّق**: الوركر مفيهوش route ليه، والمهندس أكّد إن محدش بينادي عليه (الـAPK المنشور مفيهوش استخدام حي للمسار).
