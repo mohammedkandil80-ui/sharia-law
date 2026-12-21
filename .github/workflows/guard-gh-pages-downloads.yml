@@ -1,0 +1,88 @@
+name: gh-pages downloads guard
+
+# الغرض: أي نشرة على gh-pages (يدوية أو من أي وكيل) لو شالت مجلد downloads/
+# سيرفر التحميل (sharia-law-dl) بيقرأ منه، فالملفات بترجع تلقائي والفحص بيفشل لو لسه ناقصة.
+
+on:
+  push:
+    branches: [gh-pages]
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: "البرانش اللي الفحص يشتغل عليه (افتراضي gh-pages)"
+        required: false
+        default: gh-pages
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages-downloads-guard
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.event.inputs.target_branch || github.ref_name }}
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: keep downloads/ on the published branch
+        id: keep
+        run: |
+          set -euo pipefail
+          git config user.name "gh-pages-downloads-guard"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch --no-tags origin main "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+          git checkout -B "$BRANCH" "origin/$BRANCH"
+          mapfile -t want < <(git ls-tree -r --name-only origin/main -- downloads)
+          echo "main has ${#want[@]} file(s) under downloads/"
+          missing=()
+          for f in "${want[@]}"; do [ -f "$f" ] || missing+=("$f"); done
+          if [ ${#missing[@]} -gt 0 ]; then
+            printf 'missing: %s\n' "${missing[@]}"
+            git checkout origin/main -- downloads
+            git add -A downloads
+            git commit -m "gh-pages-guard: رجّع مجلد downloads (سيرفر التحميل بيقرأ منه)"
+            git push origin "HEAD:$BRANCH"
+            echo "restored=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "downloads/ intact — nothing to restore"
+            echo "restored=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: manifest apk must exist on the published branch
+        run: |
+          set -euo pipefail
+          name=$(curl -fsSL --max-time 30 https://sharia-law-ai.sharia-law.workers.dev/app/version.json \
+                 | python3 -c 'import sys,json;print(json.load(sys.stdin)["apkUrl"].split("?")[0].split("/")[-1])')
+          echo "manifest apk: $name"
+          if [ ! -f "downloads/$name" ]; then
+            echo "::error::manifest apk $name is not in downloads/ on $BRANCH"
+            exit 1
+          fi
+
+      - name: origin must serve every download file
+        run: |
+          set -euo pipefail
+          fail=0
+          while read -r f; do
+            [ -n "$f" ] || continue
+            url="https://mohammedkandil80-ui.github.io/sharia-law/$f"
+            code=""
+            for i in $(seq 1 24); do
+              code=$(curl -s -o /dev/null --max-time 60 -w '%{http_code}' "$url?guard=$RANDOM")
+              [ "$code" = "200" ] && break
+              sleep 10
+            done
+            echo "$f -> $code"
+            [ "$code" = "200" ] || fail=1
+          done < <(git ls-tree -r --name-only HEAD -- downloads | grep -E '\.apk$' || true)
+          if [ "$fail" != 0 ]; then
+            echo "::error::one or more download files are not served by GitHub Pages"
+            exit 1
+          fi
