@@ -35,6 +35,13 @@
 - `/api/stats` **معلّق**: الوركر مفيهوش route ليه، والمهندس أكّد إن محدش بينادي عليه (الـAPK المنشور مفيهوش استخدام حي للمسار).
 - التحميلات: شريعة على `mkapps-dl` · هدهد على GitHub Releases تحت `mohammedkandil80-ui/sharia-law`.
 
+## تعرّضات معروفة (على رادار محمد)
+
+- **مفتاح اقرأ في ريبو:** `mk-apps-build/keys/iqra/iqra-release.jks` (٤٬٣٠٨ بايت · blob `5c79f15f…`) مرفوع في ريبو **private**. النسخة المعتمدة على KV وشهادتها `4b3b2dad…a3c9` (متحقَّق بـ`apksigner` على الـAPK المنشور). **البناء مبيقراش الملف ده**: `build-store-app.yml` بيفكّ `keystore.enc` بـ`KEYSTORE_PASS` من الـsecrets. القرار: **ميتشالش** — الريبو private، وشيله من الـHEAD مش بيشيله من التاريخ.
+- **مفتاح تفل الإسلام** كذلك في `mk-apps-build/keys/tifl-al-islam/tifl-release.jks` — والتطبيق ملغي، المصدر الوحيد لتطبيق الأطفال هو `com.mkapps.noor`.
+- **١٠ من ١٢ تطبيق سورسهم على أقراص الوكلاء بس** (مفيش ريبو): وقار · المعيد · اقرأ · هدهد · نور · جذور · إنجليزي الشغل · حصن · رفيقك · باب رزق · Deutsch. اللي عليهم ريبو private: شريعة (`sharia-app`) · مهارات (`maharat-source`) · تطبيق المتجر (`mk-apps-build` + `sharia-app`).
+- **الريبوهات الـpublic** (`sharia-law` · `sharia-law-apk` · `sharia-downloads` · `…github.io` · `mohammedkandil80-ui`) فيها **صفر ملفات سورس** — موقع وAPKs وREADME بس.
+
 ## معيار القياس (اتفق عليه ٢١ ديسمبر)
 
 - **Y** = عدد الأنشطة الحقيقية في `AndroidManifest.xml` للـAPK.
