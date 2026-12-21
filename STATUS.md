@@ -39,7 +39,9 @@
 
 - **مفتاح اقرأ في ريبو:** `mk-apps-build/keys/iqra/iqra-release.jks` (٤٬٣٠٨ بايت · blob `5c79f15f…`) مرفوع في ريبو **private**. النسخة المعتمدة على KV وشهادتها `4b3b2dad…a3c9` (متحقَّق بـ`apksigner` على الـAPK المنشور). **البناء مبيقراش الملف ده**: `build-store-app.yml` بيفكّ `keystore.enc` بـ`KEYSTORE_PASS` من الـsecrets. القرار: **ميتشالش** — الريبو private، وشيله من الـHEAD مش بيشيله من التاريخ.
 - **مفتاح تفل الإسلام** كذلك في `mk-apps-build/keys/tifl-al-islam/tifl-release.jks` — والتطبيق ملغي، المصدر الوحيد لتطبيق الأطفال هو `com.mkapps.noor`.
-- **١٠ من ١٢ تطبيق سورسهم على أقراص الوكلاء بس** (مفيش ريبو): وقار · المعيد · اقرأ · هدهد · نور · جذور · إنجليزي الشغل · حصن · رفيقك · باب رزق · Deutsch. اللي عليهم ريبو private: شريعة (`sharia-app`) · مهارات (`maharat-source`) · تطبيق المتجر (`mk-apps-build` + `sharia-app`).
+- **تغطية السورس (بعد ٢١ ديسمبر):** **٧ من ١٢ عندهم ريبو private** — شريعة (`sharia-app`) · مهارات (`maharat-source`) · هدهد (`hudu-source`) · رفيقك (`rafiq-source`) · نور (`noor-source`) · حصن (`hisn-source`) · إنجليزي الشغل (`efw-source`). **جذور:** `juthoor-recovery` — **حزمة استرجاع مش سورس** (موارد + layouts + تصميم + APK). **تطبيق المتجر:** `mk-apps-build` + `sharia-app`.
+- **سورس مفقود / مش موجود عندي:** وقار · المعيد · اقرأ · Deutsch Leben. الموجود بدلًا منه: الـAPK المنشور على المتجر (بصمته في `BUILDS.md`) + الموارد والتصميم. **مفيش سورس مطابق لأي منهم، ومش هيتسمى «سورس» وهو مش كده.**
+- **باب رزق:** الحزمة القديمة فيها **كلمة سر مفتاح التوقيع مكتوبة في `build.gradle`** — مرفوعة لأ، ومستني حزمة جديدة من المالك.
 - **الريبوهات الـpublic** (`sharia-law` · `sharia-law-apk` · `sharia-downloads` · `…github.io` · `mohammedkandil80-ui`) فيها **صفر ملفات سورس** — موقع وAPKs وREADME بس.
 
 ## معيار القياس (اتفق عليه ٢١ ديسمبر)
