@@ -54,6 +54,13 @@
 - **باب رزق:** الحزمة القديمة فيها **كلمة سر مفتاح التوقيع مكتوبة في `build.gradle`** — مرفوعة لأ، ومستني حزمة جديدة من المالك.
 - **الريبوهات الـpublic** (`sharia-law` · `sharia-law-apk` · `sharia-downloads` · `…github.io` · `mohammedkandil80-ui`) فيها **صفر ملفات سورس** — موقع وAPKs وREADME بس.
 
+### المعيد — استرجاع جزئي (٢١ ديسمبر)
+- الغلاف TWA فقط في الـAPK؛ التطبيق الحقيقي موقع على https://mo3eed.mo3eed.workers.dev/app
+- الواجهة كاملة اترجعت: 77 ملف / 1.6MB في mo3eed-recovery/web-source/ (login · register · try · forgot · privacy · terms · offline · app.css · sw.js · manifest · خطوط). كوميت 3c02115.
+- **كود الـWorker (السيرفر) غير قابل للاسترجاع:** الحساب على Cloudflare تاني (`mo3eed.workers.dev`)، مش حسابنا (`sharia-law`). توكننا بيرى 34 سكربت، مفيش فيهم mo3eed، وطلب السكربت رجّع 404. التوكن نفسه active — المشكلة في نطاق الحساب مش في الصلاحية.
+- **المطلوب من محمد لما يرجع:** تصدير سكربت الـworker من حساب Cloudflare بتاع mo3eed، أو API token على الحساب ده بصلاحية Workers Scripts:Read.
+- **شاشات ما بعد تسجيل الدخول** (المحاضرات/الأسئلة/الحساب) مش قابلة للسحب من غير حساب — واجهة الزائر بس.
+
 ## مخاطر مقبولة
 
 ### خطر مقبول: بنوك الأسئلة (١٥٬١٥٤ سؤال)
